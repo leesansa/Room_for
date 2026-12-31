@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { buildHome } from "@/domain/home/build-home";
 import { HomeViewer } from "@/features/room-viewer/home-viewer";
 import { getHomeDraft, listHomeIds } from "@/server/catalog";
 
@@ -18,6 +17,5 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 export default async function HomePage({ params }: HomePageProps) {
   const draft = await getHomeDraft((await params).homeId);
   if (!draft) notFound();
-  const { areaSqm, areaBasis, source } = draft;
-  return <HomeViewer floorplan={buildHome(draft)} draft={{ areaSqm, areaBasis, source }} />;
+  return <HomeViewer source={draft} />;
 }
