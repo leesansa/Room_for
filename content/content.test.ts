@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { getBounds, NodeIO } from "@gltf-transform/core";
 import { describe, expect, it } from "vitest";
@@ -50,9 +50,10 @@ describe.each(assetFiles.flatMap(({ value }) => (value.model ? [{ ...value, mode
 describe.each(floorplans)("도면 $fileId", ({ value: floorplan }) => {
   it("위상 계약을 지킨다", () => expect(validateFloorplan(floorplan)).toEqual([]));
 
-  it.each(load(`layouts/${floorplan.id}`, LayoutSchema))("배치 $fileId에 충돌과 끊긴 참조가 없다", ({ fileId, value }) => {
+  it.each(load(`layouts/${floorplan.id}`, LayoutSchema))("배치 $fileId에 충돌과 끊긴 참조가 없고 공유 이미지가 있다", ({ fileId, value }) => {
     expect(value).toMatchObject({ floorplanId: floorplan.id, presetId: fileId });
     expect(presets.map((preset) => preset.fileId)).toContain(fileId);
     expect(validateLayout(floorplan, value, assets)).toEqual([]);
+    expect(existsSync(join(import.meta.dirname, `../public/og/${floorplan.id}-${fileId}.jpg`))).toBe(true);
   });
 });

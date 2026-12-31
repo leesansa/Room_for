@@ -19,3 +19,8 @@ http://localhost:3000 을 엽니다.
 | `npm run check` | lint, 타입, 단위 테스트와 커버리지 |
 | `npm run e2e` | 프로덕션 빌드 후 Playwright (설치된 Chrome 사용) |
 | `npm run build` | 프로덕션 빌드 |
+| `node scripts/capture-og.mjs` | 공유 이미지 다시 만들기. 가구나 배치를 바꾼 뒤 `npm run dev`를 켜고 실행 |
+
+## 배포
+
+Vercel 기본 설정 그대로 배포됩니다. 환경 변수는 없습니다.
