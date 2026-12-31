@@ -14,7 +14,7 @@ for (const floorplanId of await readdir(join(ROOT, "content/layouts"))) {
   for (const file of await readdir(join(ROOT, "content/layouts", floorplanId))) {
     const presetId = file.replace(".json", "");
     const page = await browser.newPage({ viewport: SIZE });
-    await page.goto(`${ORIGIN}/rooms/${floorplanId}?preset=${presetId}`);
+    await page.goto(`${ORIGIN}/rooms/${floorplanId}/${presetId}`);
     await page.addStyleTag({ content: `
       .stage-grid { position: fixed !important; inset: 0; z-index: 50; aspect-ratio: auto !important; background-color: var(--color-surface); }
       .stage-grid button, nextjs-portal { display: none !important; }
