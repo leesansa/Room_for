@@ -12,6 +12,9 @@ const SEARCH_STEP_CM = 5;
 /** 문이 옆 벽에 닿지 않으려면 벽 중심선에서 떨어져야 하는 거리 */
 const CORNER_GAP_CM = (HOME_WALL_THICKNESS / CM) / 2 + 1;
 
+/** 받아들이는 집 면적(m²) */
+export const AREA_RANGE = [15, 400] as const;
+
 export type DraftOpening = HomeDraft["openings"][number];
 export type OpeningType = DraftOpening["type"];
 
@@ -31,6 +34,7 @@ export function toCmDraft(draft: HomeDraft): HomeDraft {
   const scale = ([x, z]: Vec2): Vec2 => [x * ratio, z * ratio];
   return {
     ...draft,
+    ...(draft.extensionArea ? { extensionArea: draft.extensionArea * ratio * ratio } : {}),
     rooms: draft.rooms.map((room) => ({ ...room, corners: room.corners.map(scale) })),
     openings: draft.openings.map((opening) => ({ ...opening, from: scale(opening.from), to: scale(opening.to) })),
   };

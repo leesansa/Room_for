@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { buildHome } from "@/domain/home/build-home";
-import { changeAreaBasis, isValidHome, toCmDraft } from "@/domain/home/edit-home";
+import { AREA_RANGE, changeAreaBasis, isValidHome, toCmDraft } from "@/domain/home/edit-home";
 import { measureRoom, type RoomSize } from "@/domain/home/room-size";
 import type { HomeDraft } from "@/domain/schema/home-draft";
 import { CommitInput } from "./components/commit-input";
@@ -17,14 +17,21 @@ const HomeCanvas = dynamic(() => import("./home-canvas").then((module) => module
 
 const LINK_CLASS = "inline-flex min-h-11 items-center underline underline-offset-4";
 const BUTTON_CLASS = "min-h-11 rounded-lg border-2 border-accent px-4 font-bold transition-colors disabled:cursor-default disabled:opacity-40";
-const AREA_RANGE = [15, 400] as const;
 const BASIS_NAMES = { inner: "전용면적", outer: "바깥벽 포함" } as const;
 const formatArea = (areaSqm: number): string => String(Math.round(areaSqm * 10) / 10);
 const toCm = (meters: number): number => Math.round(meters * 100);
 const describeSize = ({ inner, areaSqm }: RoomSize): string =>
   `${inner ? `${toCm(inner.width)} × ${toCm(inner.depth)} cm, ` : ""}${areaSqm.toFixed(1)} m²`;
 
-export function HomeViewer({ source: original }: { source: HomeDraft }) {
+type HomeViewerProps = {
+  source: HomeDraft;
+  /** 도면을 읽은 직후에 알릴 내용 */
+  notice?: string | undefined;
+  /** 직접 올린 집이면 다른 도면으로 바꿀 수 있다 */
+  onReplace?: () => void;
+};
+
+export function HomeViewer({ source: original, notice, onReplace }: HomeViewerProps) {
   const { draft, isSaved, commit, undo, reset } = useHomeDraft(original);
   const [preview, setPreview] = useState<HomeDraft | null>(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -62,7 +69,11 @@ export function HomeViewer({ source: original }: { source: HomeDraft }) {
           {!isEditing && (
             <>
               <p className="mt-1">면적 {formatArea(areaSqm)} m² ({BASIS_NAMES[areaBasis]}), 가구 없는 집</p>
-              <button type="button" onClick={() => setIsEditing(true)} className={`${BUTTON_CLASS} mt-3 hover:bg-surface-muted`}>벽과 문 고치기</button>
+              {notice && <p className="mt-3 rounded-lg bg-surface-muted p-3">{notice}</p>}
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" onClick={() => setIsEditing(true)} className={`${BUTTON_CLASS} hover:bg-surface-muted`}>벽과 문 고치기</button>
+                {onReplace && <button type="button" onClick={onReplace} className={`${BUTTON_CLASS} hover:bg-surface-muted`}>다른 도면 올리기</button>}
+              </div>
             </>
           )}
           {isEditing && (
@@ -135,10 +146,10 @@ export function HomeViewer({ source: original }: { source: HomeDraft }) {
             ))}
           </ul>
           {!isEditing && <FloorplanSvg {...plan} className="mx-auto mt-8 block w-full max-w-md lg:max-w-none" />}
-          <p className="mt-6 text-sm">
+          {source && <p className="mt-6 text-sm">
             {source.author}의 <a href={source.url} className="underline underline-offset-4">{source.title}</a> 도면을 읽어 벽을 단순하게 바꾸고 3D로 만들었어요.
             원본과 이 집의 도면은 <a href={source.licenseUrl} className="underline underline-offset-4">{source.licenseName}</a> 라이선스를 따라요.
-          </p>
+          </p>}
         </div>
       </main>
       <p role="status" className="sr-only">{selected ? `${selected.name}, ${describeSize(selected)}` : "집 전체를 보고 있어요"}</p>

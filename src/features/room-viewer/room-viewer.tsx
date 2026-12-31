@@ -97,6 +97,7 @@ export function RoomViewer({ bundle, initial, renderPanel }: RoomViewerProps) {
           <PlacementList placements={layout.placements} clearances={clearances} />
           <p className="mt-4 flex flex-wrap gap-x-6">
             <Link href="/homes/three-room" className="inline-flex min-h-11 items-center underline underline-offset-4">방 3개 아파트 보기</Link>
+            <Link href="/homes/mine" className="inline-flex min-h-11 items-center underline underline-offset-4">도면으로 우리 집 만들기</Link>
             <Link href="/credits" className="inline-flex min-h-11 items-center underline underline-offset-4">가구 모델 출처</Link>
           </p>
         </div>

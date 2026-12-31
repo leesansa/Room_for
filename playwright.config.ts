@@ -15,6 +15,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run start -- -p ${PORT}`,
     port: PORT,
+    // 가짜 키로 .env.local의 진짜 키를 가린다. AI 응답은 테스트가 대신하므로 요금이 들지 않는다
+    env: { GEMINI_API_KEY: "e2e-placeholder" },
     reuseExistingServer: true,
     timeout: 180_000,
   },
