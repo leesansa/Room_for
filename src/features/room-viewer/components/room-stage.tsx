@@ -36,9 +36,11 @@ type RoomStageProps = {
   items: readonly ResolvedItem[];
   clearances: readonly Clearance[];
   planLabel: string;
+  selectedItemId: string | null;
+  onSelectItem: (itemId: string | null) => void;
 };
 
-export function RoomStage({ floorplan, variant, items, clearances, planLabel }: RoomStageProps) {
+export function RoomStage({ floorplan, variant, items, clearances, planLabel, selectedItemId, onSelectItem }: RoomStageProps) {
   const [status, setStatus] = useState<StageStatus>("loading");
   const [attempt, setAttempt] = useState(0);
   const stageRef = useRef<StageHandle>(null);
@@ -62,7 +64,7 @@ export function RoomStage({ floorplan, variant, items, clearances, planLabel }: 
   if (isSupported === false || status === "failed") {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center" data-stage="failed">
-        <FloorplanSvg floorplan={floorplan} items={items} clearances={clearances} label={planLabel} className="min-h-0 w-full max-w-2xl flex-1" />
+        <FloorplanSvg floorplan={floorplan} items={items} clearances={clearances} selectedItemId={selectedItemId} label={planLabel} className="min-h-0 w-full max-w-2xl flex-1" />
         <p className="font-bold">이 기기에서 3D 화면을 열지 못해 도면으로 보여 드려요.</p>
         <button type="button" onClick={handleRetry} className="min-h-11 rounded-lg bg-accent px-5 font-bold text-surface">3D 다시 열기</button>
       </div>
@@ -78,6 +80,8 @@ export function RoomStage({ floorplan, variant, items, clearances, planLabel }: 
             variant={variant}
             items={items}
             clearances={clearances}
+            selectedItemId={selectedItemId}
+            onSelectItem={onSelectItem}
             isMotionReduced={isMotionReduced}
             onStatusChange={setStatus}
             stageRef={stageRef}

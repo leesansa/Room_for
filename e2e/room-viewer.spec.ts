@@ -90,6 +90,8 @@ test("WebGL을 쓸 수 없어도 도면과 프리셋 전환이 동작한다", as
   await expect(stage(page, "failed")).toBeVisible();
   await page.getByRole("radio", { name: "홈카페" }).click();
   await expect(stage(page, "failed").getByRole("img", { name: /홈카페 배치/ })).toBeVisible();
+  await page.getByLabel("치수를 볼 가구").selectOption("bed");
+  await expect(page.getByText("200 cm", { exact: true })).toBeVisible();
 });
 
 test("사전 검사 뒤 실제 캔버스 생성만 실패해도 도면으로 바뀐다", async ({ page }) => {
@@ -105,6 +107,35 @@ test("사전 검사 뒤 실제 캔버스 생성만 실패해도 도면으로 바
   });
   await page.goto(ROOM);
   await expect(stage(page, "failed")).toBeVisible();
+});
+
+test("3D에서 누른 가구의 치수를 보여 주고 빈 곳이나 프리셋을 누르면 푼다", async ({ page }) => {
+  await openRoom(page, `${FLOORPLAN}/home-cafe`);
+  const picker = page.getByLabel("치수를 볼 가구");
+  const canvas = page.locator("canvas");
+  // 두 번째 이름 라벨의 점이 커피 머신 위를 가리킨다
+  const position = await page.locator("[data-stage] svg circle").nth(1).evaluate((dot) => ({ x: Number(dot.getAttribute("cx")), y: Number(dot.getAttribute("cy")) }));
+  await canvas.click({ position });
+  await expect(picker).toHaveValue("coffee-machine");
+  await canvas.click({ position: { x: 5, y: 5 } });
+  await expect(picker).toHaveValue("");
+
+  await picker.selectOption("bed");
+  await expect(page.getByText("200 cm", { exact: true })).toBeVisible();
+  await page.getByRole("radio", { name: "재택근무" }).click();
+  await expect(picker).toHaveValue("");
+});
+
+test("방을 돌리려고 끈 것은 선택으로 보지 않는다", async ({ page }) => {
+  await openRoom(page);
+  const box = await page.locator("canvas").boundingBox();
+  if (!box) throw new Error("캔버스가 없습니다");
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.getByLabel("치수를 볼 가구")).toHaveValue("");
 });
 
 test("밖에서 주소가 바뀌거나 뒤로 가면 방도 따라 바뀐다", async ({ page }) => {

@@ -7,6 +7,7 @@ import { measureClearances } from "@/domain/placement/clearance";
 import { resolveItems } from "@/domain/placement/resolve-items";
 import type { RoomBundle } from "@/domain/schema/room-bundle";
 import { FloorplanSvg } from "./components/floorplan-svg";
+import { ItemInspector } from "./components/item-inspector";
 import { PlacementList } from "./components/placement-list";
 import { PresetSwitcher } from "./components/preset-switcher";
 import { RoomInfoBar } from "./components/room-info-bar";
@@ -22,6 +23,8 @@ export function RoomViewer({ bundle, initial }: RoomViewerProps) {
   const [store] = useState(() => createViewerStore(initial.presetId));
   const presetId = useStore(store, (state) => state.presetId);
   const selectPreset = useStore(store, (state) => state.selectPreset);
+  const selectedItemId = useStore(store, (state) => state.selectedItemId);
+  const selectItem = useStore(store, (state) => state.selectItem);
   const variant = variants.find(({ preset }) => preset.id === presetId) ?? variants[0];
   const { preset, layout } = variant;
 
@@ -68,13 +71,16 @@ export function RoomViewer({ bundle, initial }: RoomViewerProps) {
           <span className="text-xl font-bold tracking-normal lg:text-[2.5rem]">{floorplan.name}</span>
         </h1>
         <div className="lg:sticky lg:top-0 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:flex lg:h-[calc(100dvh-5.875rem)] lg:min-h-[36rem] lg:flex-col">
-          <div className="stage-grid relative aspect-[1.25] overflow-hidden lg:aspect-auto lg:min-h-0 lg:flex-1">
-            <RoomStage floorplan={floorplan} variant={variant} items={items} clearances={clearances} planLabel={planLabel} />
+          <div className="relative lg:min-h-0 lg:flex-1">
+            <div className="stage-grid relative aspect-[1.25] overflow-hidden lg:aspect-auto lg:h-full">
+              <RoomStage floorplan={floorplan} variant={variant} items={items} clearances={clearances} planLabel={planLabel} selectedItemId={selectedItemId} onSelectItem={selectItem} />
+            </div>
+            <ItemInspector items={items} selectedId={selectedItemId} onSelect={selectItem} />
           </div>
           <RoomInfoBar floorplan={floorplan} />
         </div>
         <div className="px-4 pt-6 lg:px-8 lg:pt-0 xl:px-10">
-          <FloorplanSvg floorplan={floorplan} items={items} clearances={clearances} label={planLabel} className="mx-auto block w-full max-w-md lg:max-w-none" />
+          <FloorplanSvg floorplan={floorplan} items={items} clearances={clearances} selectedItemId={selectedItemId} label={planLabel} className="mx-auto block w-full max-w-md lg:max-w-none" />
         </div>
         <div className="px-4 pt-8 pb-10 lg:px-12">
           <PlacementList placements={layout.placements} clearances={clearances} />

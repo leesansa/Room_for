@@ -22,11 +22,12 @@ type FloorplanSvgProps = {
   floorplan: Floorplan;
   items: readonly ResolvedItem[];
   clearances: readonly Clearance[];
+  selectedItemId: string | null;
   label: string;
   className?: string;
 };
 
-export function FloorplanSvg({ floorplan, items, clearances, label, className }: FloorplanSvgProps) {
+export function FloorplanSvg({ floorplan, items, clearances, selectedItemId, label, className }: FloorplanSvgProps) {
   const walls = useMemo(() => floorplan.walls.map((wall) => buildWallShape(floorplan, wall)), [floorplan]);
   // 아래에 있는 것부터 그려야 러그가 의자를 가리지 않는다
   const stacked = useMemo(() => {
@@ -51,7 +52,7 @@ export function FloorplanSvg({ floorplan, items, clearances, label, className }:
       strokeWidth={1.6}
       strokeLinejoin="round"
     >
-      {stacked.map((item) => <PlanItem key={item.id} item={item} />)}
+      {stacked.map((item) => <PlanItem key={item.id} item={item} isSelected={item.id === selectedItemId} />)}
       {walls.map((shape) => (
         <g key={shape.wall.id}>
           {shape.prisms.filter(({ y0, y1 }) => y0 <= CUT_HEIGHT && CUT_HEIGHT < y1).map(({ quad }) => (
@@ -102,18 +103,19 @@ function DimensionText({ x, y, text }: { x: number; y: number; text: string }) {
 }
 
 /** 3D 가구와 같은 부품을 위에서 본 모습으로 그려 두 화면이 어긋나지 않게 한다 */
-function PlanItem({ item }: { item: ResolvedItem }) {
+function PlanItem({ item, isSelected }: { item: ResolvedItem; isSelected: boolean }) {
   const { w, d } = item.asset.dimensions;
   // SVG의 양의 회전은 시계방향이라 부호가 반대다
   const transform = `translate(${toPoint(item.at)}) rotate(${-item.rotationDeg})`;
+  const strokeWidth = isSelected ? 4 : undefined;
   if (item.elevation >= CUT_HEIGHT) {
-    return <rect transform={transform} x={px(-w / 2)} y={px(-d / 2)} width={px(w)} height={px(d)} strokeDasharray="5 4" />;
+    return <rect strokeWidth={strokeWidth} transform={transform} x={px(-w / 2)} y={px(-d / 2)} width={px(w)} height={px(d)} strokeDasharray="5 4" />;
   }
   const parts = buildFurnitureParts(item.asset)
     .map((part) => ({ ...part, top: part.at[1] + part.size[1] }))
     .sort((a, b) => a.top - b.top);
   return (
-    <g transform={transform} fill="var(--color-surface)">
+    <g transform={transform} strokeWidth={strokeWidth} fill={isSelected ? "var(--color-surface-muted)" : "var(--color-surface)"}>
       {parts.map(({ kind, size, at }, i) => kind === "box"
         ? <rect key={i} x={px(at[0] - size[0] / 2)} y={px(at[2] - size[2] / 2)} width={px(size[0])} height={px(size[2])} rx={2} />
         : <ellipse key={i} cx={px(at[0])} cy={px(at[2])} rx={px(size[0] / 2)} ry={px(size[2] / 2)} />)}

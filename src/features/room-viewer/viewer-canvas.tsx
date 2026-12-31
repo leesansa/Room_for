@@ -22,6 +22,8 @@ type ViewerCanvasProps = {
   variant: RoomVariant;
   items: readonly ResolvedItem[];
   clearances: readonly Clearance[];
+  selectedItemId: string | null;
+  onSelectItem: (itemId: string | null) => void;
   isMotionReduced: boolean;
   onStatusChange: (status: StageStatus) => void;
   stageRef: RefObject<StageHandle | null>;
@@ -33,7 +35,7 @@ const CLEARANCE_HEIGHT = 0.02;
 /** 라벨이 가리킬 지점. 물건 윗면 가까이를 짚는다 */
 const toAnchor = (item: ResolvedItem): Anchor["at"] => [item.at[0], item.elevation + item.asset.dimensions.h * 0.9, item.at[1]];
 
-export function ViewerCanvas({ floorplan, variant, items, clearances, isMotionReduced, onStatusChange, stageRef }: ViewerCanvasProps) {
+export function ViewerCanvas({ floorplan, variant, items, clearances, selectedItemId, onSelectItem, isMotionReduced, onStatusChange, stageRef }: ViewerCanvasProps) {
   const { preset, layout } = variant;
   const center = useMemo(() => {
     const { min, max } = getFloorplanBounds(floorplan);
@@ -94,11 +96,18 @@ export function ViewerCanvas({ floorplan, variant, items, clearances, isMotionRe
         style={{ touchAction: "pan-y", cursor: "grab" }}
         aria-label={`${preset.title} 배치로 꾸민 ${floorplan.name} 3D 화면`}
         role="img"
+        onPointerMissed={() => onSelectItem(null)}
       >
         <DollhouseCamera floorplan={floorplan} isMotionReduced={isMotionReduced} handleRef={stageRef} />
         <RoomLighting time={preset.defaultTime} center={center} />
-        <RoomShell floorplan={floorplan} palette={preset.palette} />
-        <FurnitureLayer items={items} hiddenWallIds={floorplan.cutawayWallIds} accentColor={preset.palette.accentColor} />
+        <RoomShell floorplan={floorplan} palette={preset.palette} onWallTap={() => onSelectItem(null)} />
+        <FurnitureLayer
+          items={items}
+          hiddenWallIds={floorplan.cutawayWallIds}
+          accentColor={preset.palette.accentColor}
+          selectedItemId={selectedItemId}
+          onSelectItem={onSelectItem}
+        />
         <AnchorProjector anchors={anchors} onProject={handleProject} />
         <AnchorProjector anchors={clearanceEnds} onProject={handleProjectClearance} />
         <ContextMonitor onStatusChange={onStatusChange} />
