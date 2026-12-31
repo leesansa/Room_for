@@ -63,7 +63,7 @@ export function RoomViewer({ bundle, initial, renderPanel }: RoomViewerProps) {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="flex flex-wrap items-center justify-between border-b border-line lg:h-[5.875rem] lg:flex-nowrap lg:px-12">
-        <p className="px-4 py-3 text-[1.75rem] font-extrabold tracking-tight lg:p-0 lg:text-[2.75rem]">Room For</p>
+        <Link href="/" className="px-4 py-3 text-[1.75rem] font-extrabold tracking-tight lg:p-0 lg:text-[2.75rem]">Room For</Link>
         <div className="order-3 w-full border-t border-line px-3 py-2.5 lg:order-none lg:w-auto lg:border-0 lg:p-0">
           <PresetSwitcher presets={variants.map((candidate) => candidate.preset)} selectedId={preset.id} onSelect={selectPreset} />
         </div>
