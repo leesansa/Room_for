@@ -7,7 +7,7 @@ const variant = (id: string): RoomVariant => ({
     schemaVersion: 1, id, title: id, subtitle: id, icon: "cup", defaultTime: "morning",
     palette: { wallColor: "#ffffff", floorMaterial: "oak", accentColor: "#000000" },
   },
-  layout: { schemaVersion: 1, floorplanId: "f", presetId: id, items: [], labels: [], placements: [] },
+  layout: { schemaVersion: 1, floorplanId: "f", presetId: id, items: [], labels: [], placements: [], clearances: [] },
 });
 const variants: [RoomVariant, ...RoomVariant[]] = [variant("wfh"), variant("cat")];
 

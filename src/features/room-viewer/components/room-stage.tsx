@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 import { Component, type ReactNode, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { Clearance } from "@/domain/placement/clearance";
 import type { ResolvedItem } from "@/domain/placement/resolve-items";
 import type { Floorplan } from "@/domain/schema/floorplan";
 import type { RoomVariant } from "@/domain/schema/room-bundle";
@@ -29,9 +30,15 @@ function hasWebGl2(): boolean {
   return context !== null;
 }
 
-type RoomStageProps = { floorplan: Floorplan; variant: RoomVariant; items: readonly ResolvedItem[]; planLabel: string };
+type RoomStageProps = {
+  floorplan: Floorplan;
+  variant: RoomVariant;
+  items: readonly ResolvedItem[];
+  clearances: readonly Clearance[];
+  planLabel: string;
+};
 
-export function RoomStage({ floorplan, variant, items, planLabel }: RoomStageProps) {
+export function RoomStage({ floorplan, variant, items, clearances, planLabel }: RoomStageProps) {
   const [status, setStatus] = useState<StageStatus>("loading");
   const [attempt, setAttempt] = useState(0);
   const stageRef = useRef<StageHandle>(null);
@@ -55,7 +62,7 @@ export function RoomStage({ floorplan, variant, items, planLabel }: RoomStagePro
   if (isSupported === false || status === "failed") {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center" data-stage="failed">
-        <FloorplanSvg floorplan={floorplan} items={items} label={planLabel} className="min-h-0 w-full max-w-2xl flex-1" />
+        <FloorplanSvg floorplan={floorplan} items={items} clearances={clearances} label={planLabel} className="min-h-0 w-full max-w-2xl flex-1" />
         <p className="font-bold">이 기기에서 3D 화면을 열지 못해 도면으로 보여 드려요.</p>
         <button type="button" onClick={handleRetry} className="min-h-11 rounded-lg bg-accent px-5 font-bold text-surface">3D 다시 열기</button>
       </div>
@@ -70,6 +77,7 @@ export function RoomStage({ floorplan, variant, items, planLabel }: RoomStagePro
             floorplan={floorplan}
             variant={variant}
             items={items}
+            clearances={clearances}
             isMotionReduced={isMotionReduced}
             onStatusChange={setStatus}
             stageRef={stageRef}

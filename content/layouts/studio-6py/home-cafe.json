@@ -171,5 +171,15 @@
       "name": "라운지 체어",
       "location": "러그 옆"
     }
+  ],
+  "clearances": [
+    {
+      "label": "스툴 뒤 통로",
+      "betweenItemIds": ["stool-south", "table"]
+    },
+    {
+      "label": "현관 통로",
+      "betweenItemIds": ["shoe-cabinet", "bed"]
+    }
   ]
 }

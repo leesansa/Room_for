@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "zustand";
+import { measureClearances } from "@/domain/placement/clearance";
 import { resolveItems } from "@/domain/placement/resolve-items";
 import type { RoomBundle } from "@/domain/schema/room-bundle";
 import { FloorplanSvg } from "./components/floorplan-svg";
@@ -47,6 +48,7 @@ export function RoomViewer({ bundle, initial }: RoomViewerProps) {
     () => resolveItems(floorplan, [...floorplan.fixtures, ...layout.items], assets),
     [floorplan, layout, assets],
   );
+  const clearances = useMemo(() => measureClearances(items, layout.clearances), [items, layout]);
   const planLabel = `${floorplan.name} 2D 도면, ${preset.title} 배치`;
 
   return (
@@ -67,15 +69,15 @@ export function RoomViewer({ bundle, initial }: RoomViewerProps) {
         </h1>
         <div className="lg:sticky lg:top-0 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:flex lg:h-[calc(100dvh-5.875rem)] lg:min-h-[36rem] lg:flex-col">
           <div className="stage-grid relative aspect-[1.25] overflow-hidden lg:aspect-auto lg:min-h-0 lg:flex-1">
-            <RoomStage floorplan={floorplan} variant={variant} items={items} planLabel={planLabel} />
+            <RoomStage floorplan={floorplan} variant={variant} items={items} clearances={clearances} planLabel={planLabel} />
           </div>
           <RoomInfoBar floorplan={floorplan} />
         </div>
         <div className="px-4 pt-6 lg:px-8 lg:pt-0 xl:px-10">
-          <FloorplanSvg floorplan={floorplan} items={items} label={planLabel} className="mx-auto block w-full max-w-md lg:max-w-none" />
+          <FloorplanSvg floorplan={floorplan} items={items} clearances={clearances} label={planLabel} className="mx-auto block w-full max-w-md lg:max-w-none" />
         </div>
         <div className="px-4 pt-8 pb-10 lg:px-12">
-          <PlacementList placements={layout.placements} />
+          <PlacementList placements={layout.placements} clearances={clearances} />
         </div>
       </main>
       <p role="status" className="sr-only">{preset.title} 배치를 보고 있어요</p>

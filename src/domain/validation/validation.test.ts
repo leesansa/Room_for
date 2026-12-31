@@ -69,10 +69,19 @@ describe("validateLayout", () => {
   };
   const floor = (id: string, x: number, z: number, assetId = "box"): PlacedItem =>
     ({ id, assetId, rotationDeg: 0, mount: { type: "floor", at: [x, z] } });
-  const check = (items: PlacedItem[], itemId = "a"): string => {
-    const layout: Layout = { schemaVersion: 1, floorplanId: "test", presetId: "p", items, labels: [], placements: [{ itemId, name: "상자", location: "안" }] };
+  const check = (items: PlacedItem[], itemId = "a", clearances: Layout["clearances"] = []): string => {
+    const layout: Layout = { schemaVersion: 1, floorplanId: "test", presetId: "p", items, labels: [], placements: [{ itemId, name: "상자", location: "안" }], clearances };
     return validateLayout(createTestFloorplan(), layout, assets).join("\n");
   };
+
+  it("치수 배지는 있는 가구 사이의 트인 간격만 잰다", () => {
+    const between = (first: string, second: string): Layout["clearances"] => [{ label: "사이", betweenItemIds: [first, second] }];
+    const pair = [floor("a", 0.6, 1), floor("b", 3, 1)];
+    expect(check(pair, "a", between("a", "b"))).toBe("");
+    expect(check(pair, "a", between("a", "ghost"))).toContain("치수 배지가 없는 가구");
+    expect(check(pair, "a", between("a", "a"))).toContain("간격이 없습니다");
+    expect(check([...pair, floor("c", 1.8, 1)], "a", between("a", "b"))).toContain("가구가 막습니다");
+  });
 
   it("겹치지 않는 배치는 통과한다", () => expect(check([floor("a", 1, 1), floor("b", 2, 1)])).toBe(""));
   it("문 앞의 러그는 허용한다", () => expect(check([floor("a", 2.5, 2.2, "rug")])).toBe(""));
