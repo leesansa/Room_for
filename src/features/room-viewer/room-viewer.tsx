@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { useStore } from "zustand";
 import { measureClearances } from "@/domain/placement/clearance";
 import { resolveItems } from "@/domain/placement/resolve-items";
@@ -17,9 +17,14 @@ import { ShareButton } from "./components/share-button";
 import { buildPageTitle, buildPresetUrl, resolveVariantFromUrl } from "./url-state";
 import { createViewerStore } from "./viewer-store";
 
-type RoomViewerProps = { bundle: RoomBundle; initial: { presetId: string } };
+type RoomViewerProps = {
+  bundle: RoomBundle;
+  initial: { presetId: string };
+  /** 도면 위에 놓는 영역. 없으면 치수 입력 화면으로 가는 링크를 보여 준다 */
+  renderPanel?: (presetId: string) => ReactNode;
+};
 
-export function RoomViewer({ bundle, initial }: RoomViewerProps) {
+export function RoomViewer({ bundle, initial, renderPanel }: RoomViewerProps) {
   const { floorplan, variants, assets } = bundle;
   const [store] = useState(() => createViewerStore(initial.presetId));
   const presetId = useStore(store, (state) => state.presetId);
@@ -81,6 +86,11 @@ export function RoomViewer({ bundle, initial }: RoomViewerProps) {
           <RoomInfoBar floorplan={floorplan} />
         </div>
         <div className="px-4 pt-6 lg:px-8 lg:pt-0 xl:px-10">
+          {renderPanel ? renderPanel(preset.id) : (
+            <Link href={`/custom/${preset.id}`} className="mb-6 flex min-h-12 items-center justify-center rounded-lg border-2 border-accent px-4 font-bold transition-colors hover:bg-surface-muted lg:mx-4 xl:mx-2">
+              내 방 크기로 꾸며 보기
+            </Link>
+          )}
           <FloorplanSvg floorplan={floorplan} items={items} clearances={clearances} selectedItemId={selectedItemId} label={planLabel} className="mx-auto block w-full max-w-md lg:max-w-none" />
         </div>
         <div className="px-4 pt-8 pb-10 lg:px-12">

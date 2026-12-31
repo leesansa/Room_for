@@ -7,7 +7,7 @@ import { FurnitureAssetSchema, type ModelLicense } from "@/domain/schema/asset";
 import { IdSchema } from "@/domain/schema/common";
 import { FloorplanSchema } from "@/domain/schema/floorplan";
 import { LayoutSchema } from "@/domain/schema/layout";
-import { PresetSchema } from "@/domain/schema/preset";
+import { type Preset, PresetSchema } from "@/domain/schema/preset";
 import type { RoomBundle } from "@/domain/schema/room-bundle";
 
 const CONTENT_ROOT = join(process.cwd(), "content");
@@ -36,9 +36,21 @@ export async function listRooms(): Promise<{ floorplanId: string; presetId: stri
   return rooms.flat();
 }
 
+const readAssets = async (ids: readonly string[]): Promise<RoomBundle["assets"]> =>
+  Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await readContent(`assets/${id}`, FurnitureAssetSchema)] as const)));
+
+/** 치수를 입력해 만드는 방에 필요한 프리셋과 가구 전체 */
+export const getCustomRoomKit = cache(async (): Promise<{ presets: Preset[]; assets: RoomBundle["assets"] }> => {
+  const [presets, assets] = await Promise.all([
+    Promise.all(PRESET_ORDER.map((id) => readContent(`presets/${id}`, PresetSchema))),
+    listIds("assets").then(readAssets),
+  ]);
+  return { presets, assets };
+});
+
 /** 같은 출처의 모델을 한 항목으로 묶는다 */
 export async function listModelCredits(): Promise<{ license: ModelLicense; itemNames: string[] }[]> {
-  const assets = await Promise.all((await listIds("assets")).map((id) => readContent(`assets/${id}`, FurnitureAssetSchema)));
+  const assets = Object.values(await readAssets(await listIds("assets")));
   const credits = new Map<string, { license: ModelLicense; itemNames: string[] }>();
   for (const { name, model } of assets) {
     if (!model) continue;
@@ -68,6 +80,5 @@ export const getRoomBundle = cache(async (floorplanId: string): Promise<RoomBund
 
   const items = [...floorplan.fixtures, ...variants.flatMap(({ layout }) => layout.items)];
   const assetIds = [...new Set(items.map((item) => item.assetId))];
-  const assets = await Promise.all(assetIds.map(async (id) => [id, await readContent(`assets/${id}`, FurnitureAssetSchema)] as const));
-  return { floorplan, variants: [first, ...rest], assets: Object.fromEntries(assets) };
+  return { floorplan, variants: [first, ...rest], assets: await readAssets(assetIds) };
 });

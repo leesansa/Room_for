@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "bar-table-120",
+  "name": "작은 바 테이블",
+  "shape": "bar-table",
+  "dimensions": {
+    "w": 1.2,
+    "d": 0.4,
+    "h": 1
+  }
+}
