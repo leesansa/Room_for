@@ -155,5 +155,15 @@
       "name": "캣워크",
       "location": "주방 옆 벽"
     }
+  ],
+  "clearances": [
+    {
+      "label": "소파 앞 공간",
+      "betweenItemIds": ["sofa", "table"]
+    },
+    {
+      "label": "현관 통로",
+      "betweenItemIds": ["shoe-cabinet", "bed"]
+    }
   ]
 }

@@ -2,6 +2,7 @@ import { isInsidePolygon } from "../floorplan/polygon";
 import { LENGTH_EPSILON } from "../floorplan/tolerance";
 import { buildWallShape, getNode, getWallFrame, wallPoint } from "../floorplan/wall-shape";
 import { areColliding, areOverlapping, getFootprint, isWalkable, type Footprint } from "../placement/footprint";
+import { measureClearances } from "../placement/clearance";
 import { resolveItems } from "../placement/resolve-items";
 import { rotateVec2 } from "../placement/rotation";
 import type { FurnitureAsset } from "../schema/asset";
@@ -75,6 +76,8 @@ export function validateLayout(
   });
   [...layout.labels, ...layout.placements].filter(({ itemId }) => !has(itemId))
     .forEach(({ itemId }) => issues.push(`라벨이나 배치 표가 없는 가구를 가리킵니다: ${itemId}`));
+  layout.clearances.filter(({ betweenItemIds }) => !betweenItemIds.every((id) => all.some((item) => item.id === id)))
+    .forEach(({ label }) => issues.push(`치수 배지가 없는 가구를 가리킵니다: ${label}`));
   if (issues.length > 0) return issues;
 
   all.filter((item) => isOffSupport(floorplan, all, item, assets))
@@ -84,6 +87,16 @@ export function validateLayout(
   items.forEach((a, i) => items.slice(i + 1).forEach((b) => {
     if (areColliding(a, b)) issues.push(`가구가 겹칩니다: ${a.id}, ${b.id}`);
   }));
+
+  const obstacles = items.filter((item) => !isWalkable(item)).map((item) => ({ id: item.id, footprint: getFootprint(item) }));
+  for (const { label, from, to, distance } of measureClearances(items, layout.clearances)) {
+    if (distance <= LENGTH_EPSILON) {
+      issues.push(`치수 배지를 잴 간격이 없습니다: ${label}`);
+      continue;
+    }
+    obstacles.filter(({ footprint }) => areOverlapping(footprint, [from, to]))
+      .forEach(({ id }) => issues.push(`치수 배지 사이를 가구가 막습니다: ${label} → ${id}`));
+  }
 
   const rooms = floorplan.rooms.map((room) => room.boundary.map((id) => getNode(floorplan, id)));
   const prisms = floorplan.walls.flatMap((wall) => buildWallShape(floorplan, wall).prisms);

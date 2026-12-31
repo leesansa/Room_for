@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { buildWallShape, getFloorplanBounds, wallPoint, type WallShape } from "@/domain/floorplan/wall-shape";
+import { type Clearance, formatClearance } from "@/domain/placement/clearance";
 import { isWalkable } from "@/domain/placement/footprint";
 import type { ResolvedItem } from "@/domain/placement/resolve-items";
 import type { Vec2 } from "@/domain/schema/common";
@@ -17,9 +18,15 @@ const PADDING = { left: 98, right: 102, top: 14, bottom: 64 };
 const px = (value: number): number => Math.round(value * SCALE * 10) / 10;
 const toPoint = ([x, z]: Vec2): string => `${px(x)},${px(z)}`;
 
-type FloorplanSvgProps = { floorplan: Floorplan; items: readonly ResolvedItem[]; label: string; className?: string };
+type FloorplanSvgProps = {
+  floorplan: Floorplan;
+  items: readonly ResolvedItem[];
+  clearances: readonly Clearance[];
+  label: string;
+  className?: string;
+};
 
-export function FloorplanSvg({ floorplan, items, label, className }: FloorplanSvgProps) {
+export function FloorplanSvg({ floorplan, items, clearances, label, className }: FloorplanSvgProps) {
   const walls = useMemo(() => floorplan.walls.map((wall) => buildWallShape(floorplan, wall)), [floorplan]);
   // 아래에 있는 것부터 그려야 러그가 의자를 가리지 않는다
   const stacked = useMemo(() => {
@@ -53,12 +60,35 @@ export function FloorplanSvg({ floorplan, items, label, className }: FloorplanSv
           {shape.wall.openings.map((opening) => <PlanOpening key={opening.id} opening={opening} shape={shape} />)}
         </g>
       ))}
+      {clearances.map((clearance) => <PlanClearance key={clearance.id} clearance={clearance} />)}
       <g strokeWidth={2.4}>
         <path d={`M${x0} ${bottom}H${x1}M${x0} ${bottom - 8}v16M${x1} ${bottom - 8}v16M${left} ${z0}V${z1}M${left - 8} ${z0}h16M${left - 8} ${z1}h16`} />
         <DimensionText x={x0 + width / 2} y={bottom} text={`${max[0] - min[0]} m`} />
         <DimensionText x={left - 10} y={z0 + depth / 2} text={`${max[1] - min[1]} m`} />
       </g>
     </svg>
+  );
+}
+
+function PlanClearance({ clearance: { from, to, distance } }: { clearance: Clearance }) {
+  return (
+    <g>
+      <path d={`M${toPoint(from)}L${toPoint(to)}`} strokeWidth={2.4} />
+      {[from, to].map((end) => <circle key={toPoint(end)} cx={px(end[0])} cy={px(end[1])} r={4} fill="currentColor" stroke="none" />)}
+      <text
+        x={px((from[0] + to[0]) / 2)}
+        y={px((from[1] + to[1]) / 2) + 7}
+        textAnchor="middle"
+        fontSize={21}
+        fontWeight={800}
+        fill="currentColor"
+        stroke="var(--color-surface)"
+        strokeWidth={8}
+        paintOrder="stroke"
+      >
+        {formatClearance(distance)}
+      </text>
+    </g>
   );
 }
 

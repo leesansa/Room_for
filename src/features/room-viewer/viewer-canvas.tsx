@@ -2,6 +2,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { type RefObject, useCallback, useEffect, useMemo, useRef } from "react";
 import { NeutralToneMapping } from "three";
 import { getFloorplanBounds } from "@/domain/floorplan/wall-shape";
+import { type Clearance, formatClearance } from "@/domain/placement/clearance";
 import type { ResolvedItem } from "@/domain/placement/resolve-items";
 import type { Floorplan } from "@/domain/schema/floorplan";
 import type { RoomVariant } from "@/domain/schema/room-bundle";
@@ -20,15 +21,19 @@ type ViewerCanvasProps = {
   floorplan: Floorplan;
   variant: RoomVariant;
   items: readonly ResolvedItem[];
+  clearances: readonly Clearance[];
   isMotionReduced: boolean;
   onStatusChange: (status: StageStatus) => void;
   stageRef: RefObject<StageHandle | null>;
 };
 
+/** 러그 윗면 높이. 치수선 끝이 가구 밑동에 닿아 보인다 */
+const CLEARANCE_HEIGHT = 0.02;
+
 /** 라벨이 가리킬 지점. 물건 윗면 가까이를 짚는다 */
 const toAnchor = (item: ResolvedItem): Anchor["at"] => [item.at[0], item.elevation + item.asset.dimensions.h * 0.9, item.at[1]];
 
-export function ViewerCanvas({ floorplan, variant, items, isMotionReduced, onStatusChange, stageRef }: ViewerCanvasProps) {
+export function ViewerCanvas({ floorplan, variant, items, clearances, isMotionReduced, onStatusChange, stageRef }: ViewerCanvasProps) {
   const { preset, layout } = variant;
   const center = useMemo(() => {
     const { min, max } = getFloorplanBounds(floorplan);
@@ -56,6 +61,27 @@ export function ViewerCanvas({ floorplan, variant, items, isMotionReduced, onSta
     }
   }, []);
 
+  // 나머지 간격은 가구에 가려 엉뚱한 가구의 치수로 읽히므로 2D 도면과 표에만 둔다
+  const [clearance] = clearances;
+  const clearanceEnds = useMemo((): Anchor[] => (clearance ? [
+    { id: "from", at: [clearance.from[0], CLEARANCE_HEIGHT, clearance.from[1]] },
+    { id: "to", at: [clearance.to[0], CLEARANCE_HEIGHT, clearance.to[1]] },
+  ] : []), [clearance]);
+  const clearanceLine = useRef<SVGLineElement>(null);
+  const badge = useRef<HTMLSpanElement>(null);
+  const handleProjectClearance = useCallback((id: string, xPx: number, yPx: number) => {
+    const line = clearanceLine.current;
+    if (!line || !badge.current) return;
+    const suffix = id === "from" ? "1" : "2";
+    line.setAttribute(`x${suffix}`, String(xPx));
+    line.setAttribute(`y${suffix}`, String(yPx));
+    if (id === "from") return;
+    // 시작점이 항상 먼저 갱신되므로 끝점에서 가운데를 정한다
+    const x = (Number(line.getAttribute("x1")) + xPx) / 2;
+    const y = (Number(line.getAttribute("y1")) + yPx) / 2;
+    badge.current.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+  }, []);
+
   return (
     <>
       <Canvas
@@ -74,10 +100,12 @@ export function ViewerCanvas({ floorplan, variant, items, isMotionReduced, onSta
         <RoomShell floorplan={floorplan} palette={preset.palette} />
         <FurnitureLayer items={items} hiddenWallIds={floorplan.cutawayWallIds} accentColor={preset.palette.accentColor} />
         <AnchorProjector anchors={anchors} onProject={handleProject} />
+        <AnchorProjector anchors={clearanceEnds} onProject={handleProjectClearance} />
         <ContextMonitor onStatusChange={onStatusChange} />
       </Canvas>
       <div className="pointer-events-none absolute inset-0 text-ink" aria-hidden="true">
         <svg className="absolute inset-0 size-full">
+          {clearance && <line ref={clearanceLine} stroke="currentColor" strokeWidth={2.5} strokeDasharray="5 4" />}
           {layout.labels.map(({ itemId }) => (
             <g key={itemId} ref={(element) => { if (element) markers.current.set(itemId, element); else markers.current.delete(itemId); }}>
               <line stroke="currentColor" strokeWidth={2.5} />
@@ -85,6 +113,11 @@ export function ViewerCanvas({ floorplan, variant, items, isMotionReduced, onSta
             </g>
           ))}
         </svg>
+        {clearance && (
+          <span ref={badge} className="absolute top-0 left-0 rounded-full bg-accent px-2 py-0.5 text-xs font-bold whitespace-nowrap text-surface lg:px-3 lg:py-1 lg:text-base">
+            {formatClearance(clearance.distance)}
+          </span>
+        )}
         {layout.labels.map(({ itemId, text }, i) => (
           <span
             key={itemId}

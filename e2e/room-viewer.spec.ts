@@ -55,6 +55,7 @@ test("키보드로 프리셋을 바꾸면 주소, 제목, 가구 배치가 함�
   await expect(page).toHaveTitle(/홈카페/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("홈카페");
   await expect(page.getByRole("term").filter({ hasText: "바 테이블" })).toBeVisible();
+  await expect(page.getByRole("term").filter({ hasText: "스툴 뒤 통로" })).toBeVisible();
 });
 
 test("공유 주소는 같은 프리셋을 서버 HTML부터 보여 준다", async ({ page, request }) => {

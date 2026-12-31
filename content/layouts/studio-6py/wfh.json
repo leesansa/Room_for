@@ -145,5 +145,15 @@
       "name": "책장",
       "location": "침대 발치"
     }
+  ],
+  "clearances": [
+    {
+      "label": "데스크 앞 공간",
+      "betweenItemIds": ["desk", "bookcase"]
+    },
+    {
+      "label": "현관 통로",
+      "betweenItemIds": ["shoe-cabinet", "bed"]
+    }
   ]
 }
