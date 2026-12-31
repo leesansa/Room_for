@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { arrangeFurniture } from "@/domain/custom-room/arrange";
+import { mirrorRoom } from "@/domain/custom-room/mirror";
 import { RECIPES } from "@/domain/custom-room/recipes";
 import { buildStudioFloorplan, type StudioSize } from "@/domain/custom-room/studio";
 import { FurnitureAssetSchema } from "@/domain/schema/asset";
@@ -31,6 +32,9 @@ describe.each(SIZES)("자동 배치 %s", (_, size) => {
   it.each(Object.entries(RECIPES))("%s의 핵심 가구를 겹치지 않게 놓는다", (presetId, recipe) => {
     const { layout } = arrangeFurniture(floorplan, presetId, recipe, assets);
     expect(validateLayout(floorplan, layout, assets)).toEqual([]);
+    const mirrored = mirrorRoom(floorplan, [layout]);
+    expect(validateFloorplan(mirrored.floorplan)).toEqual([]);
+    expect(mirrored.layouts.flatMap((flipped) => validateLayout(mirrored.floorplan, flipped, assets))).toEqual([]);
     expect(layout.items.map(({ id }) => id)).toEqual(expect.arrayContaining(ESSENTIALS[presetId] ?? []));
   });
 });

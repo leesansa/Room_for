@@ -1,12 +1,13 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { type RefObject, useEffect, useImperativeHandle, useRef } from "react";
 import { MathUtils, OrthographicCamera } from "three";
+import { getViewSide } from "@/domain/floorplan/view-side";
 import { getFloorplanBounds } from "@/domain/floorplan/wall-shape";
 import { degToRad } from "@/domain/placement/rotation";
 import type { Floorplan } from "@/domain/schema/floorplan";
 
 const DEFAULT_AZIMUTH_DEG = 45;
-/** 이 범위 안에서는 항상 남쪽·동쪽 벽만 실내를 가리므로 숨길 벽이 고정된다 (docs/06 §4) */
+/** 이 범위 안에서는 항상 남쪽과 들여다보는 쪽(동쪽, 뒤집은 방은 서쪽) 벽만 실내를 가리므로 숨길 벽이 고정된다 (docs/06 §4) */
 const AZIMUTH_LIMIT_DEG = 35;
 const ELEVATION_RAD = degToRad(35);
 const CAMERA_DISTANCE = 20;
@@ -19,15 +20,16 @@ const FRAME_PADDING = 0.9;
 export type CameraHandle = { rotateBy: (deltaDeg: number) => void };
 type DollhouseCameraProps = { floorplan: Floorplan; isMotionReduced: boolean; handleRef: RefObject<CameraHandle | null> };
 
-const clampAzimuth = (deg: number): number =>
-  MathUtils.clamp(deg, DEFAULT_AZIMUTH_DEG - AZIMUTH_LIMIT_DEG, DEFAULT_AZIMUTH_DEG + AZIMUTH_LIMIT_DEG);
+const clampAzimuth = (deg: number, baseDeg: number): number =>
+  MathUtils.clamp(deg, baseDeg - AZIMUTH_LIMIT_DEG, baseDeg + AZIMUTH_LIMIT_DEG);
 
 export function DollhouseCamera({ floorplan, isMotionReduced, handleRef }: DollhouseCameraProps) {
   const invalidate = useThree((state) => state.invalidate);
   const element = useThree((state) => state.gl.domElement);
   const size = useThree((state) => state.size);
-  const current = useRef(DEFAULT_AZIMUTH_DEG);
-  const goal = useRef(DEFAULT_AZIMUTH_DEG);
+  const baseDeg = DEFAULT_AZIMUTH_DEG * getViewSide(floorplan);
+  const current = useRef(baseDeg);
+  const goal = useRef(baseDeg);
 
   const { min, max } = getFloorplanBounds(floorplan);
   const spanX = max[0] - min[0];
@@ -44,10 +46,17 @@ export function DollhouseCamera({ floorplan, isMotionReduced, handleRef }: Dollh
 
   useImperativeHandle(handleRef, () => ({
     rotateBy: (deltaDeg) => {
-      goal.current = clampAzimuth(goal.current + deltaDeg);
+      goal.current = clampAzimuth(goal.current + deltaDeg, baseDeg);
       invalidate();
     },
-  }), [invalidate]);
+  }), [baseDeg, invalidate]);
+
+  // 방이 뒤집히면 숨기는 벽이 바뀌므로 돌아가는 장면 없이 바로 반대편에서 본다
+  useEffect(() => {
+    goal.current = clampAzimuth(goal.current, baseDeg);
+    if (current.current * baseDeg < 0) current.current = goal.current = baseDeg;
+    invalidate();
+  }, [baseDeg, invalidate]);
 
   useEffect(() => invalidate(), [zoom, centerX, centerZ, invalidate]);
 
@@ -60,7 +69,7 @@ export function DollhouseCamera({ floorplan, isMotionReduced, handleRef }: Dollh
     };
     const handleMove = (event: PointerEvent): void => {
       if (drag?.pointerId !== event.pointerId) return;
-      goal.current = clampAzimuth(goal.current - (event.clientX - drag.lastX) * DRAG_DEG_PER_PX);
+      goal.current = clampAzimuth(goal.current - (event.clientX - drag.lastX) * DRAG_DEG_PER_PX, baseDeg);
       // 손가락을 따라가는 조작은 감쇠 없이 바로 반영한다
       current.current = goal.current;
       drag.lastX = event.clientX;
@@ -78,7 +87,7 @@ export function DollhouseCamera({ floorplan, isMotionReduced, handleRef }: Dollh
       element.removeEventListener("pointermove", handleMove);
       element.removeEventListener("lostpointercapture", handleEnd);
     };
-  }, [element, invalidate]);
+  }, [element, baseDeg, invalidate]);
 
   useFrame(({ camera }, delta) => {
     if (!(camera instanceof OrthographicCamera)) return;

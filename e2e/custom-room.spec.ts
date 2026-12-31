@@ -32,6 +32,20 @@ test("예시 방에서 들어가 크기를 바꾸면 도면과 주소가 바뀌�
   expect(errors).toEqual([]);
 });
 
+test("창문을 오른쪽에 두면 뒤집힌 방이 열리고 주소로 공유된다", async ({ page }) => {
+  await page.goto("/custom/wfh?utm_source=test");
+  await ready(page);
+  const windowSide = page.getByRole("group", { name: /창문이 있는 벽/ });
+  await windowSide.getByRole("radio", { name: "오른쪽" }).check();
+  await expect(page).toHaveURL(/utm_source=test.*flip=1/);
+  await expect(page.getByRole("group", { name: /현관문이 있는 벽/ }).getByRole("radio", { name: "왼쪽" })).toBeChecked();
+  await page.reload();
+  await ready(page);
+  await expect(windowSide.getByRole("radio", { name: "오른쪽" })).toBeChecked();
+  await windowSide.getByRole("radio", { name: "왼쪽" }).check();
+  await expect(page).not.toHaveURL(/flip/);
+});
+
 test("너무 작은 크기는 이유를 알려 주고 방을 그대로 둔다", async ({ page }) => {
   await page.goto("/custom/wfh");
   await ready(page);
