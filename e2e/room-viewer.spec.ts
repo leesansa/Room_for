@@ -224,3 +224,16 @@ test("드로우콜 예산을 지키고 유휴 상태에서는 그리지 않는�
   expect(peak).toBeGreaterThan(0);
   expect(peak).toBeLessThanOrEqual(MAX_DRAW_CALLS);
 });
+
+test("출처 페이지는 GLB 가구의 제작자와 라이선스를 보여 주고, 뒤로 가면 보던 방이 열린다", async ({ page }) => {
+  await openRoom(page, `${FLOORPLAN}/cat`);
+  await page.getByRole("link", { name: "가구 모델 출처" }).click();
+  await expect(page).toHaveURL(/\/credits$/);
+  await expect(page).toHaveTitle(/가구 모델 출처/);
+  await expect(page.getByRole("listitem").filter({ hasText: "침대" })).toContainText("Kenney");
+  await expect(page.getByRole("link", { name: /라이선스/ })).toHaveAttribute("href", /creativecommons\.org/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/cat$/);
+  await expect(stage(page, "ready")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("반려묘 집사");
+});

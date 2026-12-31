@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "zustand";
@@ -84,6 +85,7 @@ export function RoomViewer({ bundle, initial }: RoomViewerProps) {
         </div>
         <div className="px-4 pt-8 pb-10 lg:px-12">
           <PlacementList placements={layout.placements} clearances={clearances} />
+          <Link href="/credits" className="mt-4 inline-flex min-h-11 items-center underline underline-offset-4">가구 모델 출처</Link>
         </div>
       </main>
       <p role="status" className="sr-only">{preset.title} 배치를 보고 있어요</p>

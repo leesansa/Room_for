@@ -31,4 +31,5 @@ export const FurnitureAssetSchema = z.strictObject({
   /** 없거나 불러오지 못하면 shape로 그린다 */
   model: FurnitureModelSchema.optional(),
 });
+export type ModelLicense = z.infer<typeof FurnitureModelSchema>["license"];
 export type FurnitureAsset = z.infer<typeof FurnitureAssetSchema>;
