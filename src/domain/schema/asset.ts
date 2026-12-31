@@ -10,6 +10,17 @@ export const FurnitureShapeSchema = z.enum([
 ]);
 export type FurnitureShape = z.infer<typeof FurnitureShapeSchema>;
 
+/** scripts/convert-models.mjs가 채운다. 파일은 이미 dimensions에 맞춰져 있어 런타임에 크기를 보정하지 않는다 */
+const FurnitureModelSchema = z.strictObject({
+  src: z.string().regex(/^\/models\/[a-z0-9-]+\.[0-9a-f]{8}\.glb$/),
+  license: z.strictObject({
+    type: z.enum(["CC0-1.0", "CC-BY-4.0"]),
+    title: z.string().min(1),
+    author: z.string().min(1),
+    sourceUrl: z.url(),
+  }),
+});
+
 export const FurnitureAssetSchema = z.strictObject({
   schemaVersion: z.literal(1),
   id: IdSchema,
@@ -17,5 +28,7 @@ export const FurnitureAssetSchema = z.strictObject({
   shape: FurnitureShapeSchema,
   /** 정면 +Z, 원점은 바닥 중앙 */
   dimensions: z.strictObject({ w: LengthSchema, d: LengthSchema, h: LengthSchema }),
+  /** 없거나 불러오지 못하면 shape로 그린다 */
+  model: FurnitureModelSchema.optional(),
 });
 export type FurnitureAsset = z.infer<typeof FurnitureAssetSchema>;
