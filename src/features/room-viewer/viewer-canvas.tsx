@@ -103,7 +103,9 @@ export function ViewerCanvas({ floorplan, variant, items, clearances, selectedIt
         <DollhouseCamera floorplan={floorplan} isMotionReduced={isMotionReduced} handleRef={stageRef} />
         <RoomLighting time={preset.defaultTime} center={center} viewSide={viewSide} />
         <RoomShell floorplan={floorplan} palette={preset.palette} onWallTap={() => onSelectItem(null)} />
+        {/* 좌우가 뒤집히면 벽이 바로 바뀌므로, 가구도 방을 가로지르지 않고 새로 놓는다 */}
         <FurnitureLayer
+          key={viewSide}
           items={items}
           hiddenWallIds={floorplan.cutawayWallIds}
           accentColor={preset.palette.accentColor}
