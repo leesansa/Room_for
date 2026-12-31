@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "coffee-machine-35",
+  "name": "커피 머신",
+  "shape": "coffee-machine",
+  "dimensions": {
+    "w": 0.35,
+    "d": 0.3,
+    "h": 0.38
+  },
+  "model": {
+    "src": "/models/coffee-machine-35.3d64fc3a.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

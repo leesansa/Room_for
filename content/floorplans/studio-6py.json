@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "id": "studio-6py",
+  "name": "6평 원룸",
+  "nominalAreaSqm": 19.8,
+  "ceilingHeight": 2.4,
+  "nodes": {
+    "north-west": [0, 0],
+    "bath-north": [3.65, 0],
+    "north-east": [5.5, 0],
+    "bath-east": [5.5, 1.25],
+    "south-east": [5.5, 3.6],
+    "south-west": [0, 3.6],
+    "bath-corner": [3.65, 1.25]
+  },
+  "walls": [
+    {
+      "id": "north-main",
+      "from": "north-west",
+      "to": "bath-north",
+      "thickness": 0.16,
+      "openings": []
+    },
+    {
+      "id": "north-bath",
+      "from": "bath-north",
+      "to": "north-east",
+      "thickness": 0.16,
+      "openings": []
+    },
+    {
+      "id": "east-bath",
+      "from": "north-east",
+      "to": "bath-east",
+      "thickness": 0.16,
+      "openings": []
+    },
+    {
+      "id": "east-main",
+      "from": "bath-east",
+      "to": "south-east",
+      "thickness": 0.16,
+      "openings": [
+        {
+          "id": "entrance-door",
+          "type": "door",
+          "offset": 0.15,
+          "width": 0.9,
+          "height": 2.05,
+          "hinge": "start",
+          "swing": "left"
+        }
+      ]
+    },
+    {
+      "id": "south",
+      "from": "south-east",
+      "to": "south-west",
+      "thickness": 0.16,
+      "openings": []
+    },
+    {
+      "id": "west",
+      "from": "south-west",
+      "to": "north-west",
+      "thickness": 0.16,
+      "openings": [
+        {
+          "id": "main-window",
+          "type": "window",
+          "offset": 0.7,
+          "width": 2.2,
+          "height": 1.35,
+          "sillHeight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "bath-west",
+      "from": "bath-north",
+      "to": "bath-corner",
+      "thickness": 0.1,
+      "openings": []
+    },
+    {
+      "id": "bath-south",
+      "from": "bath-corner",
+      "to": "bath-east",
+      "thickness": 0.1,
+      "openings": [
+        {
+          "id": "bath-door",
+          "type": "door",
+          "offset": 0.7,
+          "width": 0.7,
+          "height": 2,
+          "hinge": "start",
+          "swing": "left"
+        }
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "main",
+      "name": "방",
+      "boundary": [
+        "north-west",
+        "bath-north",
+        "bath-corner",
+        "bath-east",
+        "south-east",
+        "south-west"
+      ]
+    },
+    {
+      "id": "bath",
+      "name": "욕실",
+      "boundary": [
+        "bath-north",
+        "north-east",
+        "bath-east",
+        "bath-corner"
+      ],
+      "floorMaterial": "tile"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "kitchen-counter",
+      "assetId": "kitchen-counter-130",
+      "mount": {
+        "type": "floor",
+        "at": [2.3, 0.355]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "kitchen-upper",
+      "assetId": "kitchen-upper-130",
+      "mount": {
+        "type": "wall",
+        "wallId": "north-main",
+        "offset": 2.3,
+        "height": 1.5,
+        "side": "right"
+      }
+    },
+    {
+      "id": "fridge",
+      "assetId": "fridge-55",
+      "mount": {
+        "type": "floor",
+        "at": [3.26, 0.355]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "toilet",
+      "assetId": "toilet-38",
+      "mount": {
+        "type": "floor",
+        "at": [4, 0.6]
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "basin",
+      "assetId": "basin-45",
+      "mount": {
+        "type": "floor",
+        "at": [5.25, 0.9]
+      },
+      "rotationDeg": -90
+    },
+    {
+      "id": "shower",
+      "assetId": "shower-30",
+      "mount": {
+        "type": "wall",
+        "wallId": "north-bath",
+        "offset": 1.2,
+        "height": 1,
+        "side": "right"
+      }
+    },
+    {
+      "id": "shoe-cabinet",
+      "assetId": "shoe-cabinet-65",
+      "mount": {
+        "type": "floor",
+        "at": [4, 1.45]
+      },
+      "rotationDeg": 0
+    }
+  ],
+  "cutawayWallIds": [
+    "east-main",
+    "south"
+  ]
+}

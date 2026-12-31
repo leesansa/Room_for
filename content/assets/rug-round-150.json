@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "rug-round-150",
+  "name": "원형 러그",
+  "shape": "rug-round",
+  "dimensions": {
+    "w": 1.5,
+    "d": 1.5,
+    "h": 0.02
+  }
+}

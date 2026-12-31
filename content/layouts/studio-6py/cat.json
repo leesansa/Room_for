@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "floorplanId": "studio-6py",
+  "presetId": "cat",
+  "items": [
+    {
+      "id": "cat-tower",
+      "assetId": "cat-tower-55",
+      "mount": {
+        "type": "floor",
+        "at": [0.5, 0.42]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "hammock",
+      "assetId": "cat-hammock-70",
+      "mount": {
+        "type": "wall",
+        "wallId": "west",
+        "offset": 1.75,
+        "height": 0.86,
+        "side": "right"
+      }
+    },
+    {
+      "id": "cat-step-low",
+      "assetId": "cat-step-40",
+      "mount": {
+        "type": "wall",
+        "wallId": "north-main",
+        "offset": 1.05,
+        "height": 1.1,
+        "side": "right"
+      }
+    },
+    {
+      "id": "cat-step-high",
+      "assetId": "cat-step-40",
+      "mount": {
+        "type": "wall",
+        "wallId": "north-main",
+        "offset": 1.4,
+        "height": 1.55,
+        "side": "right"
+      }
+    },
+    {
+      "id": "sofa",
+      "assetId": "sofa-130",
+      "mount": {
+        "type": "floor",
+        "at": [1.75, 3.12]
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "rug",
+      "assetId": "rug-round-150",
+      "mount": {
+        "type": "floor",
+        "at": [1.75, 1.85]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "table",
+      "assetId": "coffee-table-60",
+      "mount": {
+        "type": "floor",
+        "at": [1.75, 1.95]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "cat",
+      "assetId": "cat-40",
+      "mount": {
+        "type": "floor",
+        "at": [1.05, 1.5]
+      },
+      "rotationDeg": 60
+    },
+    {
+      "id": "bed",
+      "assetId": "bed-110",
+      "mount": {
+        "type": "floor",
+        "at": [4.41, 2.96]
+      },
+      "rotationDeg": -90
+    },
+    {
+      "id": "bookcase",
+      "assetId": "bookcase-110",
+      "mount": {
+        "type": "floor",
+        "at": [3.24, 2.96]
+      },
+      "rotationDeg": -90
+    },
+    {
+      "id": "bookcase-plant",
+      "assetId": "plant-25",
+      "mount": {
+        "type": "surface",
+        "itemId": "bookcase",
+        "at": [-0.3, 0]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "bookcase-lamp",
+      "assetId": "table-lamp-22",
+      "mount": {
+        "type": "surface",
+        "itemId": "bookcase",
+        "at": [0.35, 0]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "plant",
+      "assetId": "plant-45",
+      "mount": {
+        "type": "floor",
+        "at": [0.46, 3.2]
+      },
+      "rotationDeg": 0
+    }
+  ],
+  "labels": [
+    {
+      "itemId": "hammock",
+      "text": "창가 해먹"
+    },
+    {
+      "itemId": "cat-step-high",
+      "text": "캣워크"
+    }
+  ],
+  "placements": [
+    {
+      "itemId": "cat-tower",
+      "name": "캣타워",
+      "location": "창가 모퉁이"
+    },
+    {
+      "itemId": "hammock",
+      "name": "해먹",
+      "location": "창문 앞"
+    },
+    {
+      "itemId": "cat-step-high",
+      "name": "캣워크",
+      "location": "주방 옆 벽"
+    }
+  ],
+  "clearances": [
+    {
+      "label": "소파 앞 공간",
+      "betweenItemIds": ["sofa", "table"]
+    },
+    {
+      "label": "현관 통로",
+      "betweenItemIds": ["shoe-cabinet", "bed"]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "shoe-cabinet-65",
+  "name": "신발장",
+  "shape": "shoe-cabinet",
+  "dimensions": {
+    "w": 0.65,
+    "d": 0.3,
+    "h": 1
+  }
+}

@@ -1,0 +1,142 @@
+import { useMemo } from "react";
+import { buildWallShape, getFloorplanBounds, wallPoint, type WallShape } from "@/domain/floorplan/wall-shape";
+import { type Clearance, formatClearance } from "@/domain/placement/clearance";
+import { isWalkable } from "@/domain/placement/footprint";
+import type { ResolvedItem } from "@/domain/placement/resolve-items";
+import type { Vec2 } from "@/domain/schema/common";
+import type { Floorplan, Opening } from "@/domain/schema/floorplan";
+import { buildFurnitureParts } from "@/scene/furniture/parts";
+
+/** 도면 1 m를 SVG 100 단위로 그린다 */
+const SCALE = 100;
+/** 평면도가 벽을 자르는 높이. 이 위에 걸린 가구는 점선으로 그린다 */
+const CUT_HEIGHT = 1.2;
+const DIMENSION_GAP = 42;
+/** 오른쪽은 바깥으로 열리는 현관문의 궤적까지 담는다 */
+const PADDING = { left: 98, right: 102, top: 14, bottom: 64 };
+
+const px = (value: number): number => Math.round(value * SCALE * 10) / 10;
+const toPoint = ([x, z]: Vec2): string => `${px(x)},${px(z)}`;
+
+type FloorplanSvgProps = {
+  floorplan: Floorplan;
+  items: readonly ResolvedItem[];
+  clearances: readonly Clearance[];
+  label: string;
+  className?: string;
+};
+
+export function FloorplanSvg({ floorplan, items, clearances, label, className }: FloorplanSvgProps) {
+  const walls = useMemo(() => floorplan.walls.map((wall) => buildWallShape(floorplan, wall)), [floorplan]);
+  // 아래에 있는 것부터 그려야 러그가 의자를 가리지 않는다
+  const stacked = useMemo(() => {
+    const getOrder = (item: ResolvedItem): number => (isWalkable(item) ? -1 : item.elevation);
+    return [...items].sort((a, b) => getOrder(a) - getOrder(b));
+  }, [items]);
+  const { min, max } = getFloorplanBounds(floorplan);
+  const [x0, z0, x1, z1] = [px(min[0]), px(min[1]), px(max[0]), px(max[1])];
+  const width = x1 - x0;
+  const depth = z1 - z0;
+  const bottom = z1 + DIMENSION_GAP;
+  const left = x0 - DIMENSION_GAP;
+
+  return (
+    <svg
+      viewBox={`${x0 - PADDING.left} ${z0 - PADDING.top} ${width + PADDING.left + PADDING.right} ${depth + PADDING.top + PADDING.bottom}`}
+      role="img"
+      aria-label={label}
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinejoin="round"
+    >
+      {stacked.map((item) => <PlanItem key={item.id} item={item} />)}
+      {walls.map((shape) => (
+        <g key={shape.wall.id}>
+          {shape.prisms.filter(({ y0, y1 }) => y0 <= CUT_HEIGHT && CUT_HEIGHT < y1).map(({ quad }) => (
+            <polygon key={quad.map(toPoint).join(" ")} points={quad.map(toPoint).join(" ")} fill="currentColor" strokeWidth={0.5} />
+          ))}
+          {shape.wall.openings.map((opening) => <PlanOpening key={opening.id} opening={opening} shape={shape} />)}
+        </g>
+      ))}
+      {clearances.map((clearance) => <PlanClearance key={clearance.id} clearance={clearance} />)}
+      <g strokeWidth={2.4}>
+        <path d={`M${x0} ${bottom}H${x1}M${x0} ${bottom - 8}v16M${x1} ${bottom - 8}v16M${left} ${z0}V${z1}M${left - 8} ${z0}h16M${left - 8} ${z1}h16`} />
+        <DimensionText x={x0 + width / 2} y={bottom} text={`${max[0] - min[0]} m`} />
+        <DimensionText x={left - 10} y={z0 + depth / 2} text={`${max[1] - min[1]} m`} />
+      </g>
+    </svg>
+  );
+}
+
+function PlanClearance({ clearance: { from, to, distance } }: { clearance: Clearance }) {
+  return (
+    <g>
+      <path d={`M${toPoint(from)}L${toPoint(to)}`} strokeWidth={2.4} />
+      {[from, to].map((end) => <circle key={toPoint(end)} cx={px(end[0])} cy={px(end[1])} r={4} fill="currentColor" stroke="none" />)}
+      <text
+        x={px((from[0] + to[0]) / 2)}
+        y={px((from[1] + to[1]) / 2) + 7}
+        textAnchor="middle"
+        fontSize={21}
+        fontWeight={800}
+        fill="currentColor"
+        stroke="var(--color-surface)"
+        strokeWidth={8}
+        paintOrder="stroke"
+      >
+        {formatClearance(distance)}
+      </text>
+    </g>
+  );
+}
+
+function DimensionText({ x, y, text }: { x: number; y: number; text: string }) {
+  return (
+    <g stroke="none">
+      <rect x={x - 42} y={y - 16} width={84} height={32} fill="var(--color-surface)" />
+      <text x={x} y={y + 9} textAnchor="middle" fontSize={26} fontWeight={800} fill="currentColor">{text}</text>
+    </g>
+  );
+}
+
+/** 3D 가구와 같은 부품을 위에서 본 모습으로 그려 두 화면이 어긋나지 않게 한다 */
+function PlanItem({ item }: { item: ResolvedItem }) {
+  const { w, d } = item.asset.dimensions;
+  // SVG의 양의 회전은 시계방향이라 부호가 반대다
+  const transform = `translate(${toPoint(item.at)}) rotate(${-item.rotationDeg})`;
+  if (item.elevation >= CUT_HEIGHT) {
+    return <rect transform={transform} x={px(-w / 2)} y={px(-d / 2)} width={px(w)} height={px(d)} strokeDasharray="5 4" />;
+  }
+  const parts = buildFurnitureParts(item.asset)
+    .map((part) => ({ ...part, top: part.at[1] + part.size[1] }))
+    .sort((a, b) => a.top - b.top);
+  return (
+    <g transform={transform} fill="var(--color-surface)">
+      {parts.map(({ kind, size, at }, i) => kind === "box"
+        ? <rect key={i} x={px(at[0] - size[0] / 2)} y={px(at[2] - size[2] / 2)} width={px(size[0])} height={px(size[2])} rx={2} />
+        : <ellipse key={i} cx={px(at[0])} cy={px(at[2])} rx={px(size[0] / 2)} ry={px(size[2] / 2)} />)}
+    </g>
+  );
+}
+
+function PlanOpening({ opening, shape }: { opening: Opening; shape: WallShape }) {
+  const half = shape.wall.thickness / 2;
+  const { offset, width } = opening;
+  const end = offset + width;
+  if (opening.type === "window") {
+    const line = (toLeft: number): string => `M${toPoint(wallPoint(shape, offset, toLeft))}L${toPoint(wallPoint(shape, end, toLeft))}`;
+    return <path d={[-half, 0, half].map(line).join("")} />;
+  }
+  const side = opening.swing === "left" ? 1 : -1;
+  const [hingeAt, latchAt] = opening.hinge === "start" ? [offset, end] : [end, offset];
+  const hinge = wallPoint(shape, hingeAt, side * half);
+  const tip = wallPoint(shape, hingeAt, side * (half + width));
+  const latch = wallPoint(shape, latchAt, side * half);
+  // 화면 좌표에서 문 끝 → 잠금쪽이 시계방향인지에 따라 호의 방향이 정해진다
+  const cross = (tip[0] - hinge[0]) * (latch[1] - hinge[1]) - (tip[1] - hinge[1]) * (latch[0] - hinge[0]);
+  return (
+    <path d={`M${toPoint(hinge)}L${toPoint(tip)}A${px(width)} ${px(width)} 0 0 ${cross > 0 ? 1 : 0} ${toPoint(latch)}`} />
+  );
+}

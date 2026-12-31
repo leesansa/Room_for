@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-step-40",
+  "name": "캣워크 발판",
+  "shape": "cat-step",
+  "dimensions": {
+    "w": 0.4,
+    "d": 0.25,
+    "h": 0.05
+  }
+}

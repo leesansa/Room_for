@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "sideboard-110",
+  "name": "커피 수납장",
+  "shape": "sideboard",
+  "dimensions": {
+    "w": 1.1,
+    "d": 0.4,
+    "h": 0.85
+  }
+}

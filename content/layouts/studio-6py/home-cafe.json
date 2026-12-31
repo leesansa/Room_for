@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "floorplanId": "studio-6py",
+  "presetId": "home-cafe",
+  "items": [
+    {
+      "id": "bar-table",
+      "assetId": "bar-table-200",
+      "mount": {
+        "type": "floor",
+        "at": [0.45, 1.8]
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "stool-north",
+      "assetId": "stool-36",
+      "mount": {
+        "type": "floor",
+        "at": [0.95, 1.35]
+      },
+      "rotationDeg": -90
+    },
+    {
+      "id": "stool-south",
+      "assetId": "stool-36",
+      "mount": {
+        "type": "floor",
+        "at": [0.95, 2.2]
+      },
+      "rotationDeg": -90
+    },
+    {
+      "id": "sideboard",
+      "assetId": "sideboard-110",
+      "mount": {
+        "type": "floor",
+        "at": [0.95, 0.29]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "coffee-machine",
+      "assetId": "coffee-machine-35",
+      "mount": {
+        "type": "surface",
+        "itemId": "sideboard",
+        "at": [-0.2, 0]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "sideboard-plant",
+      "assetId": "plant-25",
+      "mount": {
+        "type": "surface",
+        "itemId": "sideboard",
+        "at": [0.36, 0]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "shelf",
+      "assetId": "wall-shelf-90",
+      "mount": {
+        "type": "wall",
+        "wallId": "north-main",
+        "offset": 0.95,
+        "height": 1.5,
+        "side": "right"
+      }
+    },
+    {
+      "id": "rug",
+      "assetId": "rug-round-150",
+      "mount": {
+        "type": "floor",
+        "at": [2.1, 2.45]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "lounge-chair",
+      "assetId": "lounge-chair-70",
+      "mount": {
+        "type": "floor",
+        "at": [1.85, 3.08]
+      },
+      "rotationDeg": 170
+    },
+    {
+      "id": "table",
+      "assetId": "coffee-table-60",
+      "mount": {
+        "type": "floor",
+        "at": [2.45, 2.4]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "bed",
+      "assetId": "bed-110",
+      "mount": {
+        "type": "floor",
+        "at": [4.41, 2.96]
+      },
+      "rotationDeg": -90
+    },
+    {
+      "id": "bookcase",
+      "assetId": "bookcase-110",
+      "mount": {
+        "type": "floor",
+        "at": [3.24, 2.96]
+      },
+      "rotationDeg": -90
+    },
+    {
+      "id": "bookcase-lamp",
+      "assetId": "table-lamp-22",
+      "mount": {
+        "type": "surface",
+        "itemId": "bookcase",
+        "at": [0.35, 0]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "bookcase-books",
+      "assetId": "books-30",
+      "mount": {
+        "type": "surface",
+        "itemId": "bookcase",
+        "at": [-0.25, 0]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "plant",
+      "assetId": "plant-45",
+      "mount": {
+        "type": "floor",
+        "at": [0.46, 3.2]
+      },
+      "rotationDeg": 0
+    }
+  ],
+  "labels": [
+    {
+      "itemId": "bar-table",
+      "text": "창가 바 테이블"
+    },
+    {
+      "itemId": "coffee-machine",
+      "text": "커피 스테이션"
+    }
+  ],
+  "placements": [
+    {
+      "itemId": "bar-table",
+      "name": "바 테이블",
+      "location": "창가"
+    },
+    {
+      "itemId": "sideboard",
+      "name": "커피 수납장",
+      "location": "주방 옆"
+    },
+    {
+      "itemId": "lounge-chair",
+      "name": "라운지 체어",
+      "location": "러그 옆"
+    }
+  ],
+  "clearances": [
+    {
+      "label": "스툴 뒤 통로",
+      "betweenItemIds": ["stool-south", "table"]
+    },
+    {
+      "label": "현관 통로",
+      "betweenItemIds": ["shoe-cabinet", "bed"]
+    }
+  ]
+}

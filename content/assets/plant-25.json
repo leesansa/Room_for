@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "plant-25",
+  "name": "작은 화분",
+  "shape": "plant",
+  "dimensions": {
+    "w": 0.25,
+    "d": 0.25,
+    "h": 0.4
+  }
+}
