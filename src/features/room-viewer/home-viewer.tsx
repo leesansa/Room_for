@@ -6,15 +6,19 @@ import { useMemo, useState } from "react";
 import { buildHome } from "@/domain/home/build-home";
 import { AREA_RANGE, changeAreaBasis, isValidHome, toCmDraft } from "@/domain/home/edit-home";
 import { measureRoom, type RoomSize } from "@/domain/home/room-size";
+import type { ResolvedItem } from "@/domain/placement/resolve-items";
 import type { HomeDraft } from "@/domain/schema/home-draft";
+import type { RoomBundle } from "@/domain/schema/room-bundle";
 import { CommitInput } from "./components/commit-input";
 import { FloorplanSvg } from "./components/floorplan-svg";
 import { HomePlanEditor } from "./components/home-plan-editor";
 import { StageFrame } from "./components/stage-frame";
+import { useFurniture } from "./use-furniture";
 import { useHomeDraft } from "./use-home-draft";
 
 const HomeCanvas = dynamic(() => import("./home-canvas").then((module) => module.HomeCanvas), { ssr: false });
 
+const NO_ITEMS: readonly ResolvedItem[] = [];
 const LINK_CLASS = "inline-flex min-h-11 items-center underline underline-offset-4";
 const BUTTON_CLASS = "min-h-11 rounded-lg border-2 border-accent px-4 font-bold transition-colors disabled:cursor-default disabled:opacity-40";
 const BASIS_NAMES = { inner: "전용면적", outer: "바깥벽 포함" } as const;
@@ -23,15 +27,22 @@ const toCm = (meters: number): number => Math.round(meters * 100);
 const describeSize = ({ inner, areaSqm }: RoomSize): string =>
   `${inner ? `${toCm(inner.width)} × ${toCm(inner.depth)} cm, ` : ""}${areaSqm.toFixed(1)} m²`;
 
+function describeFurniture(status: "arranging" | "ready" | "failed", count: number): string {
+  if (status === "arranging") return "가구를 놓고 있어요.";
+  if (status === "failed") return "이 브라우저에서 가구를 놓지 못했어요.";
+  return count > 0 ? "침실과 거실에 가구를 놓았어요. 벽과 문을 고치면 다시 놓아요." : "문이 있는 침실이나 거실을 찾지 못해 비워 두었어요. 방 이름과 문을 확인해 주세요.";
+}
+
 type HomeViewerProps = {
   source: HomeDraft;
+  assets: RoomBundle["assets"];
   /** 도면을 읽은 직후에 알릴 내용 */
   notice?: string | undefined;
   /** 직접 올린 집이면 다른 도면으로 바꿀 수 있다 */
   onReplace?: () => void;
 };
 
-export function HomeViewer({ source: original, notice, onReplace }: HomeViewerProps) {
+export function HomeViewer({ source: original, assets, notice, onReplace }: HomeViewerProps) {
   const { draft, isSaved, commit, undo, reset } = useHomeDraft(original);
   const [preview, setPreview] = useState<HomeDraft | null>(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -40,9 +51,12 @@ export function HomeViewer({ source: original, notice, onReplace }: HomeViewerPr
   const { areaSqm, areaBasis, source } = shown;
   const floorplan = useMemo(() => buildHome(shown), [shown]);
   const rooms = useMemo(() => floorplan.rooms.map((room) => measureRoom(floorplan, room)), [floorplan]);
+  const [isFurnished, setIsFurnished] = useState(true);
+  const furniture = useFurniture(draft, assets);
+  const items = isFurnished ? furniture.items : NO_ITEMS;
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
   const selected = rooms.find(({ id }) => id === selectedRoomId);
-  const plan = { floorplan, items: [], clearances: [], selectedItemId: null, roomLabels: rooms, label: `${floorplan.name} 2D 도면` };
+  const plan = { floorplan, items, clearances: [], selectedItemId: null, roomLabels: rooms, label: `${floorplan.name} 2D 도면` };
 
   const handleArea = (text: string): boolean => {
     const next = Number(text);
@@ -68,12 +82,17 @@ export function HomeViewer({ source: original, notice, onReplace }: HomeViewerPr
           <h1 className="text-[2.25rem] leading-tight font-black tracking-tight lg:text-[3rem]">{floorplan.name}</h1>
           {!isEditing && (
             <>
-              <p className="mt-1">면적 {formatArea(areaSqm)} m² ({BASIS_NAMES[areaBasis]}), 가구 없는 집</p>
+              <p className="mt-1">면적 {formatArea(areaSqm)} m² ({BASIS_NAMES[areaBasis]})</p>
               {notice && <p className="mt-3 rounded-lg bg-surface-muted p-3">{notice}</p>}
               <div className="mt-3 flex flex-wrap gap-2">
                 <button type="button" onClick={() => setIsEditing(true)} className={`${BUTTON_CLASS} hover:bg-surface-muted`}>벽과 문 고치기</button>
                 {onReplace && <button type="button" onClick={onReplace} className={`${BUTTON_CLASS} hover:bg-surface-muted`}>다른 도면 올리기</button>}
               </div>
+              <label className="mt-2 flex min-h-11 w-fit cursor-pointer items-center gap-2 font-bold">
+                <input type="checkbox" checked={isFurnished} onChange={({ target }) => setIsFurnished(target.checked)} className="size-5 accent-accent" />
+                가구 보기
+              </label>
+              {isFurnished && <p aria-live="polite" className="text-sm">{describeFurniture(furniture.status, furniture.items.length)}</p>}
             </>
           )}
           {isEditing && (
@@ -101,7 +120,7 @@ export function HomeViewer({ source: original, notice, onReplace }: HomeViewerPr
             <StageFrame
               fallback={<FloorplanSvg {...plan} className="min-h-0 w-full max-w-2xl flex-1" />}
               renderCanvas={(stage) => (
-                <HomeCanvas {...stage} floorplan={floorplan} rooms={rooms} selectedRoomId={selectedRoomId} onSelectRoom={setSelectedRoomId} />
+                <HomeCanvas {...stage} floorplan={floorplan} rooms={rooms} items={items} selectedRoomId={selectedRoomId} onSelectRoom={setSelectedRoomId} />
               )}
             >
               {selected && (

@@ -189,7 +189,7 @@ export function repairReading(reading: PlanReading, home: Pick<HomeDraft, "id" |
     const corners = traceOutline(findLargestPiece(cells[i] ?? []), xs, zs);
     if (!corners) return droppedRooms.push(name);
     return rooms.push({
-      id: `room-${i + 1}`, name, corners,
+      id: `room-${i + 1}`, name, kind, corners,
       floorMaterial: TILE_KINDS.has(kind) ? "tile" : "oak",
       ...(kind === "balcony" ? { isBalcony: true as const } : {}),
     });

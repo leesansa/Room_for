@@ -31,6 +31,16 @@ test("처음 열면 집 전체가 화면을 채운다", async ({ page }) => {
   expect((right - left) / stageWidth).toBeCloseTo(0.343, 2);
 });
 
+test("침실과 거실에 가구를 놓고, 끄면 빈 집을 보여 준다", async ({ page }) => {
+  await page.goto(HOME);
+  await expect(page.getByText("가구를 놓았어요")).toBeVisible();
+  const shapes = page.getByRole("img", { name: "방 3개 아파트 2D 도면" }).locator("rect");
+  const furnished = await shapes.count();
+  await page.getByLabel("가구 보기").uncheck();
+  await expect(page.getByText("가구를 놓았어요")).toBeHidden();
+  expect(await shapes.count()).toBeLessThan(furnished);
+});
+
 test("3D에서 바닥을 누르면 그 방이 선택된다", async ({ page }) => {
   await page.goto(HOME);
   await expect(ready(page)).toBeVisible();
@@ -61,6 +71,7 @@ test("드로우콜 예산을 지키고 다가간 뒤에는 그리지 않는다",
   });
   await page.goto(HOME);
   await expect(ready(page)).toBeVisible();
+  await expect(page.getByText("가구를 놓았어요")).toBeVisible();
   await page.getByRole("button", { name: /^방 2/ }).click();
   await page.waitForFunction(() => window.drawCounts.length > 60 && window.drawCounts.slice(-20).every((count) => count === 0));
   const peak = await page.evaluate(() => Math.max(...window.drawCounts));

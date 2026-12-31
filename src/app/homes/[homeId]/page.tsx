@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HomeViewer } from "@/features/room-viewer/home-viewer";
-import { getHomeDraft, listHomeIds } from "@/server/catalog";
+import { getFurnitureAssets, getHomeDraft, listHomeIds } from "@/server/catalog";
 
 type HomePageProps = { params: Promise<{ homeId: string }> };
 
@@ -17,5 +17,5 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 export default async function HomePage({ params }: HomePageProps) {
   const draft = await getHomeDraft((await params).homeId);
   if (!draft) notFound();
-  return <HomeViewer source={draft} />;
+  return <HomeViewer source={draft} assets={await getFurnitureAssets()} />;
 }

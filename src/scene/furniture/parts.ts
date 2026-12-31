@@ -196,6 +196,20 @@ const BUILDERS: Record<FurnitureShape, (size: Size) => Part[]> = {
     cylinder([0.07, h - 0.05, 0.07], [0, 0.02, 0], "wood"),
     cylinder([w, 0.035, d], [0, h - 0.035, 0], "wood"),
   ],
+  "low-table": ({ w, d, h }) => [
+    box([w, 0.04, d], [0, h - 0.04, 0], "wood"),
+    ...legs(w, d, h - 0.04, 0.05, "wood"),
+  ],
+  tv: ({ w, d, h }) => [
+    box([w * 0.5, 0.03, d], [0, 0, 0], "dark"),
+    box([w, h - 0.06, 0.05], [0, 0.06, 0], "dark"),
+    box([w - 0.06, h - 0.12, 0.01], [0, 0.09, 0.03], "screen"),
+  ],
+  wardrobe: ({ w, d, h }) => [
+    box([w, h, d - 0.03], [0, 0, -0.015], "wood"),
+    ...[-1, 1].map((side) => box([w / 2 - 0.02, h - 0.1, 0.02], [(side * w) / 4, 0.06, d / 2 - 0.02], "cream")),
+    ...[-1, 1].map((side) => box([0.02, 0.2, 0.02], [side * 0.05, h * 0.45, d / 2 - 0.01], "steel")),
+  ],
   "bar-table": ({ w, d, h }) => [
     box([w, 0.05, d], [0, h - 0.05, 0], "wood"),
     ...legs(w, d, h - 0.05, 0.05, "dark"),

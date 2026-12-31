@@ -1,36 +1,5 @@
+import type { Group, GroupItem } from "../placement/arrange-groups";
 import type { Vec2 } from "../schema/common";
-
-type Landmark = "window" | "kitchen" | "door";
-
-/** 묶음 안의 가구. 기준점은 벽에 닿는 뒷면 가운데이고 +Z가 방 안쪽이다 */
-type GroupItem = {
-  id: string;
-  assetId: string;
-  at: Vec2;
-  rotationDeg?: number;
-  /** 올려놓을 가구. 이때 at은 그 가구의 로컬 좌표다 */
-  on?: string;
-};
-
-type GroupBase = {
-  /** 넉넉한 구성부터 적는다. 자리가 없으면 뒤의 구성을 쓴다 */
-  variants: readonly (readonly GroupItem[])[];
-  /** 1 m 멀어질 때마다 깎는 점수. 음수면 멀수록 좋다 */
-  pull?: Partial<Record<Landmark, number>>;
-  cornerBonus?: number;
-  /** 걸어 다닐 바닥(m²)이 이만큼 남았을 때만 더하는 가구. 넓은 방이 휑하지 않게 한다 */
-  needsFreeArea?: number;
-  /** 놓지 못했을 때 깎는 점수. 클수록 먼저 지킨다 */
-  importance: number;
-  /** 이 가운데 한 곳은 현관에서 걸어갈 수 있어야 한다 */
-  access?: readonly Vec2[];
-};
-
-export type Group = GroupBase & (
-  | { anchor: "wall" | "free" }
-  /** 북쪽 벽이나 창문 앞에 거는 가구. at은 [벽을 따라가는 거리, 바닥에서의 높이] */
-  | { anchor: "north-wall" | "window" }
-);
 
 export type Recipe = {
   groups: readonly Group[];

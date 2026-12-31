@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "sofa-200",
+  "name": "3인용 소파",
+  "shape": "sofa",
+  "dimensions": {
+    "w": 2,
+    "d": 0.85,
+    "h": 0.8
+  },
+  "model": {
+    "src": "/models/sofa-200.9f8b3511.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

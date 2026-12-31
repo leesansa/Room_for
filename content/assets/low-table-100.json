@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "low-table-100",
+  "name": "거실 테이블",
+  "shape": "low-table",
+  "dimensions": {
+    "w": 1,
+    "d": 0.55,
+    "h": 0.38
+  },
+  "model": {
+    "src": "/models/low-table-100.4c06594f.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

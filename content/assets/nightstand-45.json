@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "nightstand-45",
+  "name": "협탁",
+  "shape": "sideboard",
+  "dimensions": {
+    "w": 0.45,
+    "d": 0.4,
+    "h": 0.45
+  },
+  "model": {
+    "src": "/models/nightstand-45.cf64e440.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

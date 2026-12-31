@@ -44,6 +44,14 @@ const MODELS = [
   { assetId: "radio-28", pieces: [{ file: "Radio.glb", colors: { metalMedium: "dark", wood: "wood", metal: "steel" } }] },
   { assetId: "blender-18", pieces: [{ file: "Kitchen Blender.glb", colors: { metalMedium: "dark", metal: "steel", glass: "screen" } }] },
   { assetId: "toaster-25", pieces: [{ file: "Toaster.glb", colors: { metalMedium: "dark", metal: "steel" } }] },
+  { assetId: "bed-160", pieces: [{ file: "Bed Double.glb", colors: { wood: "wood", metal: "steel", carpetWhite: "white", carpet: "accent" } }] },
+  { assetId: "nightstand-45", pieces: [{ file: "Cabinet Bed Drawer.glb", colors: { wood: "wood", _defaultMat: "white", metal: "steel" } }] },
+  { assetId: "wardrobe-160", pieces: [-0.4, 0.4].map((x) => ({ file: "Bookcase Closed Doors.glb", colors: { wood: "wood", metal: "steel" }, size: [0.8, 2, 0.6], at: [x, 0, 0] })) },
+  { assetId: "wardrobe-80", pieces: [{ file: "Bookcase Closed Doors.glb", colors: { wood: "wood", metal: "steel" } }] },
+  { assetId: "sofa-200", pieces: [{ file: "Lounge Sofa.glb", colors: { wood: "wood", carpet: "cream" } }] },
+  { assetId: "low-table-100", pieces: [{ file: "Table Coffee.glb", colors: { wood: "wood" } }] },
+  { assetId: "tv-stand-160", pieces: [{ file: "Cabinet Television Doo.glb", colors: { wood: "wood", metal: "steel" } }] },
+  { assetId: "tv-120", pieces: [{ file: "Television.glb", colors: { metalDark: "dark", metal: "screen" } }] },
 ];
 
 /** 이 묶음은 같은 메시를 두 번씩 담고 있어 겹친 면이 생긴다 */

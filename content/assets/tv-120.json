@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "tv-120",
+  "name": "TV",
+  "shape": "tv",
+  "dimensions": {
+    "w": 1.2,
+    "d": 0.22,
+    "h": 0.75
+  },
+  "model": {
+    "src": "/models/tv-120.76a51184.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}
