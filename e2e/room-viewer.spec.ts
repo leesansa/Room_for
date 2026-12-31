@@ -61,7 +61,7 @@ test("키보드로 프리셋을 바꾸면 주소, 제목, 가구 배치가 함�
   await expect(page).toHaveTitle(/홈카페/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("홈카페");
   await expect(page.getByRole("term").filter({ hasText: "바 테이블" })).toBeVisible();
-  await expect(page.getByRole("term").filter({ hasText: "스툴 뒤 통로" })).toBeVisible();
+  await expect(page.getByRole("term").filter({ hasText: "주방 앞 통로" })).toBeVisible();
 });
 
 test("프리셋을 바꿀 때마다 그 주소의 조회로 한 번씩 집계한다", async ({ page }) => {

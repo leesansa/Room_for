@@ -75,7 +75,7 @@
       "assetId": "rug-round-150",
       "mount": {
         "type": "floor",
-        "at": [2.1, 2.45]
+        "at": [4.4, 2.7]
       },
       "rotationDeg": 0
     },
@@ -84,16 +84,16 @@
       "assetId": "lounge-chair-70",
       "mount": {
         "type": "floor",
-        "at": [1.85, 3.08]
+        "at": [4.92, 3]
       },
-      "rotationDeg": 170
+      "rotationDeg": 200
     },
     {
       "id": "table",
       "assetId": "coffee-table-60",
       "mount": {
         "type": "floor",
-        "at": [2.45, 2.4]
+        "at": [4.12, 2.55]
       },
       "rotationDeg": 0
     },
@@ -102,7 +102,7 @@
       "assetId": "bed-110",
       "mount": {
         "type": "floor",
-        "at": [4.41, 2.96]
+        "at": [2.5, 2.96]
       },
       "rotationDeg": -90
     },
@@ -111,9 +111,9 @@
       "assetId": "bookcase-110",
       "mount": {
         "type": "floor",
-        "at": [3.24, 2.96]
+        "at": [0.75, 3.35]
       },
-      "rotationDeg": -90
+      "rotationDeg": 180
     },
     {
       "id": "bookcase-lamp",
@@ -140,7 +140,7 @@
       "assetId": "plant-45",
       "mount": {
         "type": "floor",
-        "at": [0.46, 3.2]
+        "at": [3.76, 3.28]
       },
       "rotationDeg": 0
     }
@@ -169,17 +169,17 @@
     {
       "itemId": "lounge-chair",
       "name": "라운지 체어",
-      "location": "러그 옆"
+      "location": "현관 옆"
     }
   ],
   "clearances": [
     {
-      "label": "스툴 뒤 통로",
-      "betweenItemIds": ["stool-south", "table"]
+      "label": "주방 앞 통로",
+      "betweenItemIds": ["kitchen-counter", "bed"]
     },
     {
       "label": "현관 통로",
-      "betweenItemIds": ["shoe-cabinet", "bed"]
+      "betweenItemIds": ["shoe-cabinet", "table"]
     }
   ]
 }
