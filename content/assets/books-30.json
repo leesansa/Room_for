@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "books-30",
+  "name": "책",
+  "shape": "books",
+  "dimensions": {
+    "w": 0.3,
+    "d": 0.2,
+    "h": 0.24
+  }
+}

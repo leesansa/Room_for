@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "shower-30",
+  "name": "샤워기",
+  "shape": "shower",
+  "dimensions": {
+    "w": 0.3,
+    "d": 0.3,
+    "h": 1.1
+  }
+}

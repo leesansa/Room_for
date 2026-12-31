@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "basin-45",
+  "name": "세면대",
+  "shape": "basin",
+  "dimensions": {
+    "w": 0.45,
+    "d": 0.34,
+    "h": 0.82
+  }
+}

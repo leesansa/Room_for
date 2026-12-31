@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "wall-shelf-90",
+  "name": "벽 선반",
+  "shape": "wall-shelf",
+  "dimensions": {
+    "w": 0.9,
+    "d": 0.25,
+    "h": 0.62
+  }
+}

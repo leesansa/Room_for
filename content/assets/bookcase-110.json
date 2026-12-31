@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "bookcase-110",
+  "name": "낮은 책장",
+  "shape": "bookcase",
+  "dimensions": {
+    "w": 1.1,
+    "d": 0.3,
+    "h": 0.75
+  }
+}
