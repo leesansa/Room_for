@@ -117,6 +117,53 @@
         "at": [0.46, 3.2]
       },
       "rotationDeg": 0
+    },
+    {
+      "id": "pouf",
+      "assetId": "pouf-50",
+      "mount": {
+        "type": "floor",
+        "at": [2.45, 1.75]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "floor-lamp",
+      "assetId": "floor-lamp-35",
+      "mount": {
+        "type": "floor",
+        "at": [1.25, 3.3]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "speaker-left",
+      "assetId": "speaker-18",
+      "mount": {
+        "type": "surface",
+        "itemId": "desk",
+        "at": [-0.53, -0.1]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "speaker-right",
+      "assetId": "speaker-18",
+      "mount": {
+        "type": "surface",
+        "itemId": "desk",
+        "at": [0.51, -0.1]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "trash-can",
+      "assetId": "trash-can-28",
+      "mount": {
+        "type": "floor",
+        "at": [1.42, 0.74]
+      },
+      "rotationDeg": 0
     }
   ],
   "labels": [

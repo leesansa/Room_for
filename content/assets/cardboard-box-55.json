@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "cardboard-box-55",
+  "name": "종이 상자",
+  "shape": "cardboard-box",
+  "dimensions": {
+    "w": 0.55,
+    "d": 0.4,
+    "h": 0.42
+  },
+  "model": {
+    "src": "/models/cardboard-box-55.61463a48.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

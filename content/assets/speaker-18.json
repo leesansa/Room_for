@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "speaker-18",
+  "name": "스피커",
+  "shape": "speaker",
+  "dimensions": {
+    "w": 0.18,
+    "d": 0.2,
+    "h": 0.34
+  },
+  "model": {
+    "src": "/models/speaker-18.65a15c44.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

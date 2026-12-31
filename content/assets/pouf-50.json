@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "pouf-50",
+  "name": "푸프",
+  "shape": "pouf",
+  "dimensions": {
+    "w": 0.5,
+    "d": 0.5,
+    "h": 0.38
+  },
+  "model": {
+    "src": "/models/pouf-50.ac04691f.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

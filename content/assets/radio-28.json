@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "radio-28",
+  "name": "라디오",
+  "shape": "radio",
+  "dimensions": {
+    "w": 0.28,
+    "d": 0.12,
+    "h": 0.2
+  },
+  "model": {
+    "src": "/models/radio-28.016c01a7.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

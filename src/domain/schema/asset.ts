@@ -3,10 +3,11 @@ import { IdSchema, LengthSchema } from "./common";
 
 /** 기본 도형으로 조립하는 모양. 같은 값이 3D 형상과 2D 도면 기호를 함께 정한다 */
 export const FurnitureShapeSchema = z.enum([
-  "bar-table", "basin", "bed", "books", "bookcase", "cat", "cat-hammock", "cat-step", "cat-tower",
-  "chair", "coffee-machine", "coffee-table", "desk", "fridge", "kitchen-counter", "kitchen-upper",
-  "lounge-chair", "monitor", "plant", "rug", "rug-round", "shoe-cabinet", "shower", "sideboard",
-  "sofa", "stool", "table-lamp", "toilet", "wall-shelf",
+  "bar-table", "basin", "bed", "blender", "books", "bookcase", "cardboard-box", "cat", "cat-hammock",
+  "cat-step", "cat-tower", "chair", "coat-rack", "coffee-machine", "coffee-table", "desk", "floor-lamp",
+  "fridge", "kitchen-counter", "kitchen-upper", "lounge-chair", "monitor", "plant", "pouf", "radio",
+  "rug", "rug-round", "shoe-cabinet", "shower", "sideboard", "sofa", "speaker", "stool", "table-lamp",
+  "toaster", "toilet", "trash-can", "wall-shelf",
 ]);
 export type FurnitureShape = z.infer<typeof FurnitureShapeSchema>;
 

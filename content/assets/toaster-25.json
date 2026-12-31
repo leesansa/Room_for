@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "toaster-25",
+  "name": "토스터",
+  "shape": "toaster",
+  "dimensions": {
+    "w": 0.25,
+    "d": 0.17,
+    "h": 0.19
+  },
+  "model": {
+    "src": "/models/toaster-25.621ac121.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

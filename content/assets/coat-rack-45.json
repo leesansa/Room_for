@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "coat-rack-45",
+  "name": "옷걸이",
+  "shape": "coat-rack",
+  "dimensions": {
+    "w": 0.45,
+    "d": 0.45,
+    "h": 1.7
+  },
+  "model": {
+    "src": "/models/coat-rack-45.4dc49f72.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

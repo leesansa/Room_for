@@ -227,6 +227,50 @@ const BUILDERS: Record<FurnitureShape, (size: Size) => Part[]> = {
     box([w - 0.08, 0.14, d - 0.16], [0, 0.31, 0.06], "accent"),
     box([w - 0.08, h - 0.42, 0.12], [0, 0.4, -d / 2 + 0.12], "accent", -10),
   ],
+  pouf: ({ w, d, h }) => [
+    ...legs(w, d, 0.1, 0.05, "wood"),
+    box([w, h - 0.1, d], [0, 0.1, 0], "accent"),
+  ],
+  "floor-lamp": ({ w, d, h }) => [
+    cylinder([w * 0.8, 0.03, d * 0.8], [0, 0, 0], "steel"),
+    cylinder([0.03, h - 0.3, 0.03], [0, 0.03, 0], "steel"),
+    cylinder([w, 0.3, d], [0, h - 0.3, 0], "glow"),
+  ],
+  speaker: ({ w, d, h }) => [
+    box([w, h, d - 0.02], [0, 0, -0.01], "wood"),
+    box([w - 0.03, h - 0.03, 0.02], [0, 0.015, d / 2 - 0.01], "dark"),
+  ],
+  "trash-can": ({ w, d, h }) => [
+    cylinder([w, h - 0.06, d], [0, 0, 0], "steel"),
+    cylinder([w, 0.06, d], [0, h - 0.06, 0], "dark"),
+  ],
+  "cardboard-box": ({ w, d, h }) => [
+    box([w, h * 0.8, d], [0, 0, 0], "rattan"),
+    box([w - 0.06, 0.01, d - 0.06], [0, h * 0.8, 0], "woodDark"),
+  ],
+  "coat-rack": ({ w, d, h }) => [
+    box([w, 0.05, 0.05], [0, 0, 0], "wood"),
+    box([0.05, 0.05, d], [0, 0, 0], "wood"),
+    cylinder([0.06, h, 0.06], [0, 0, 0], "wood"),
+    ...[h - 0.12, h - 0.35].flatMap((y) => [
+      box([w * 0.7, 0.03, 0.03], [0, y, 0], "wood"),
+      box([0.03, 0.03, d * 0.7], [0, y, 0], "wood"),
+    ]),
+  ],
+  radio: ({ w, d, h }) => [
+    box([w, h * 0.8, d - 0.01], [0, 0, 0], "wood"),
+    box([w - 0.04, h * 0.6, 0.01], [0, h * 0.1, d / 2 - 0.005], "dark"),
+    box([w * 0.8, 0.02, 0.02], [0, h - 0.02, 0], "dark"),
+  ],
+  blender: ({ w, d, h }) => [
+    cylinder([w, h * 0.35, d], [0, 0, 0], "dark"),
+    cylinder([w * 0.8, h * 0.55, d * 0.8], [0, h * 0.35, 0], "screen"),
+    cylinder([w * 0.8, h * 0.1, d * 0.8], [0, h * 0.9, 0], "dark"),
+  ],
+  toaster: ({ w, d, h }) => [
+    box([w, h - 0.005, d], [0, 0, 0], "steel"),
+    ...[-1, 1].map((side) => box([w * 0.7, 0.01, 0.03], [0, h - 0.01, side * d * 0.18], "dark")),
+  ],
 };
 
 export function buildFurnitureParts({ shape, dimensions }: FurnitureAsset): Part[] {
