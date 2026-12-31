@@ -6,6 +6,7 @@ import type { z } from "zod";
 import { FurnitureAssetSchema, type ModelLicense } from "@/domain/schema/asset";
 import { IdSchema } from "@/domain/schema/common";
 import { FloorplanSchema } from "@/domain/schema/floorplan";
+import { HomeDraftSchema, type HomeDraft } from "@/domain/schema/home-draft";
 import { LayoutSchema } from "@/domain/schema/layout";
 import { type Preset, PresetSchema } from "@/domain/schema/preset";
 import type { RoomBundle } from "@/domain/schema/room-bundle";
@@ -26,6 +27,13 @@ async function readContent<T extends z.ZodType>(path: string, schema: T): Promis
   const parsed = schema.safeParse(JSON.parse(await readFile(join(CONTENT_ROOT, `${path}.json`), "utf8")));
   if (!parsed.success) throw new Error(`content/${path}.json: ${parsed.error.message}`);
   return parsed.data;
+}
+
+export const listHomeIds = (): Promise<string[]> => listIds("homes");
+
+export async function getHomeDraft(homeId: string): Promise<HomeDraft | null> {
+  // URL에서 온 값이므로 목록에 있는 id만 경로에 쓴다
+  return (await listHomeIds()).includes(homeId) ? readContent(`homes/${homeId}`, HomeDraftSchema) : null;
 }
 
 /** 빌드할 때 미리 만들 도면과 프리셋 조합 */

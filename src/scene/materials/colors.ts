@@ -19,5 +19,6 @@ export const PART_COLORS: Record<Exclude<PartColor, "accent">, string> = {
 };
 
 export const WALL_TOP_COLOR = "#8d8580";
+export const HOME_WALL_COLOR = "#f3ebdf";
 export const SLAB_COLOR = "#c9bbad";
 export const SELECTION_COLOR = "#14253d";

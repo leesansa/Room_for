@@ -14,11 +14,15 @@ const CUT_HEIGHT = 1.2;
 const DIMENSION_GAP = 42;
 /** 오른쪽은 바깥으로 열리는 현관문의 궤적까지 담는다 */
 const PADDING = { left: 98, right: 102, top: 14, bottom: 64 };
+/** 이보다 넓은 집은 도면이 작게 그려지므로 글자와 여백을 그만큼 키운다 */
+const TEXT_BASE_WIDTH = 700;
 
 /** 바깥으로 열리는 현관문의 궤적과 치수선이 겹치지 않게 띄우는 거리 */
 const DOOR_GAP = 100;
 
 const px = (value: number): number => Math.round(value * SCALE * 10) / 10;
+/** 뺄셈에서 생기는 소수 오차를 지운다. 10 m부터는 글자가 벽에 닿지 않게 한 자리만 적는다 */
+const formatMeters = (value: number): string => (value < 10 ? `${Math.round(value * 100) / 100} m` : `${value.toFixed(1)} m`);
 const toPoint = ([x, z]: Vec2): string => `${px(x)},${px(z)}`;
 
 type FloorplanSvgProps = {
@@ -26,11 +30,13 @@ type FloorplanSvgProps = {
   items: readonly ResolvedItem[];
   clearances: readonly Clearance[];
   selectedItemId: string | null;
+  /** 방 이름을 적을 자리. 방이 하나인 도면에는 쓰지 않는다 */
+  roomLabels?: readonly { id: string; name: string; labelAt: Vec2 }[];
   label: string;
   className?: string;
 };
 
-export function FloorplanSvg({ floorplan, items, clearances, selectedItemId, label, className }: FloorplanSvgProps) {
+export function FloorplanSvg({ floorplan, items, clearances, selectedItemId, roomLabels = [], label, className }: FloorplanSvgProps) {
   const walls = useMemo(() => floorplan.walls.map((wall) => buildWallShape(floorplan, wall)), [floorplan]);
   // 아래에 있는 것부터 그려야 러그가 의자를 가리지 않는다
   const stacked = useMemo(() => {
@@ -41,16 +47,18 @@ export function FloorplanSvg({ floorplan, items, clearances, selectedItemId, lab
   const [x0, z0, x1, z1] = [px(min[0]), px(min[1]), px(max[0]), px(max[1])];
   const width = x1 - x0;
   const depth = z1 - z0;
+  const textScale = Math.max(1, width / TEXT_BASE_WIDTH);
   const getDoorGap = (axis: 0 | 1, edge: number): number => (walls.some(({ wall, start, dir }) =>
     start[axis] === edge && dir[axis] === 0 && wall.openings.some(({ type }) => type === "door")) ? DOOR_GAP : 0);
   const bottomGap = getDoorGap(1, max[1]);
   const leftGap = getDoorGap(0, min[0]);
-  const bottom = z1 + DIMENSION_GAP + bottomGap;
-  const left = x0 - DIMENSION_GAP - leftGap;
+  const bottom = z1 + DIMENSION_GAP * textScale + bottomGap;
+  const left = x0 - DIMENSION_GAP * textScale - leftGap;
+  const padding = { ...PADDING, left: PADDING.left * textScale, bottom: PADDING.bottom * textScale };
 
   return (
     <svg
-      viewBox={`${x0 - PADDING.left - leftGap} ${z0 - PADDING.top} ${width + PADDING.left + PADDING.right + leftGap} ${depth + PADDING.top + PADDING.bottom + bottomGap}`}
+      viewBox={`${x0 - padding.left - leftGap} ${z0 - padding.top} ${width + padding.left + padding.right + leftGap} ${depth + padding.top + padding.bottom + bottomGap}`}
       role="img"
       aria-label={label}
       className={className}
@@ -69,10 +77,13 @@ export function FloorplanSvg({ floorplan, items, clearances, selectedItemId, lab
         </g>
       ))}
       {clearances.map((clearance) => <PlanClearance key={clearance.id} clearance={clearance} />)}
+      {roomLabels.map(({ id, name, labelAt }) => (
+        <text key={id} x={px(labelAt[0])} y={px(labelAt[1]) + 9 * textScale} textAnchor="middle" fontSize={24 * textScale} fontWeight={700} fill="currentColor" stroke="none">{name}</text>
+      ))}
       <g strokeWidth={2.4}>
         <path d={`M${x0} ${bottom}H${x1}M${x0} ${bottom - 8}v16M${x1} ${bottom - 8}v16M${left} ${z0}V${z1}M${left - 8} ${z0}h16M${left - 8} ${z1}h16`} />
-        <DimensionText x={x0 + width / 2} y={bottom} text={`${max[0] - min[0]} m`} />
-        <DimensionText x={left - 10} y={z0 + depth / 2} text={`${max[1] - min[1]} m`} />
+        <DimensionText x={x0 + width / 2} y={bottom} scale={textScale} text={formatMeters(max[0] - min[0])} />
+        <DimensionText x={left - 10} y={z0 + depth / 2} scale={textScale} text={formatMeters(max[1] - min[1])} />
       </g>
     </svg>
   );
@@ -100,11 +111,11 @@ function PlanClearance({ clearance: { from, to, distance } }: { clearance: Clear
   );
 }
 
-function DimensionText({ x, y, text }: { x: number; y: number; text: string }) {
+function DimensionText({ x, y, scale, text }: { x: number; y: number; scale: number; text: string }) {
   return (
-    <g stroke="none">
-      <rect x={x - 42} y={y - 16} width={84} height={32} fill="var(--color-surface)" />
-      <text x={x} y={y + 9} textAnchor="middle" fontSize={26} fontWeight={800} fill="currentColor">{text}</text>
+    <g stroke="none" transform={`translate(${x} ${y}) scale(${scale})`}>
+      <rect x={-42} y={-16} width={84} height={32} fill="var(--color-surface)" />
+      <text y={9} textAnchor="middle" fontSize={26} fontWeight={800} fill="currentColor">{text}</text>
     </g>
   );
 }
@@ -138,6 +149,7 @@ function PlanOpening({ opening, shape }: { opening: Opening; shape: WallShape })
     const line = (toLeft: number): string => `M${toPoint(wallPoint(shape, offset, toLeft))}L${toPoint(wallPoint(shape, end, toLeft))}`;
     return <path d={[-half, 0, half].map(line).join("")} />;
   }
+  if (opening.type === "passage") return null;
   const side = opening.swing === "left" ? 1 : -1;
   const [hingeAt, latchAt] = opening.hinge === "start" ? [offset, end] : [end, offset];
   const hinge = wallPoint(shape, hingeAt, side * half);

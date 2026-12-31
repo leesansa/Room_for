@@ -100,8 +100,10 @@ export function buildWallShape(floorplan: Floorplan, wall: Wall): WallShape {
   return { ...frame, prisms };
 }
 
+export type Bounds = { min: Vec2; max: Vec2 };
+
 /** 노드 외곽(벽 중심선)의 경계 상자 */
-export function getFloorplanBounds(floorplan: Floorplan): { min: Vec2; max: Vec2 } {
+export function getFloorplanBounds(floorplan: Floorplan): Bounds {
   const nodes = Object.values(floorplan.nodes);
   const xs = nodes.map(([x]) => x);
   const zs = nodes.map(([, z]) => z);

@@ -1,5 +1,5 @@
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { type RefObject, useCallback, useEffect, useMemo, useRef } from "react";
+import { Canvas } from "@react-three/fiber";
+import { type RefObject, useCallback, useMemo, useRef } from "react";
 import { NeutralToneMapping } from "three";
 import { getViewSide } from "@/domain/floorplan/view-side";
 import { getFloorplanBounds } from "@/domain/floorplan/wall-shape";
@@ -10,11 +10,9 @@ import type { RoomVariant } from "@/domain/schema/room-bundle";
 import { type Anchor, AnchorProjector } from "@/scene/annotations/anchor-projector";
 import { RoomShell } from "@/scene/architecture/room-shell";
 import { type CameraHandle, DollhouseCamera } from "@/scene/camera/dollhouse-camera";
+import { ContextMonitor, type StageStatus } from "@/scene/context-monitor";
 import { FurnitureLayer } from "@/scene/furniture/furniture-layer";
 import { RoomLighting } from "@/scene/lighting/room-lighting";
-
-export type StageStatus = "loading" | "ready" | "lost" | "failed";
-export type StageHandle = CameraHandle;
 
 const MAX_DPR = 1.5;
 
@@ -27,7 +25,7 @@ type ViewerCanvasProps = {
   onSelectItem: (itemId: string | null) => void;
   isMotionReduced: boolean;
   onStatusChange: (status: StageStatus) => void;
-  stageRef: RefObject<StageHandle | null>;
+  stageRef: RefObject<CameraHandle | null>;
 };
 
 /** 러그 윗면 높이. 치수선 끝이 가구 밑동에 닿아 보인다 */
@@ -142,43 +140,4 @@ export function ViewerCanvas({ floorplan, variant, items, clearances, selectedIt
       </div>
     </>
   );
-}
-
-/** 첫 정상 렌더와 컨텍스트 손실·복원을 알린다 */
-function ContextMonitor({ onStatusChange }: { onStatusChange: (status: StageStatus) => void }) {
-  const gl = useThree((state) => state.gl);
-  const invalidate = useThree((state) => state.invalidate);
-  const isWaitingFrame = useRef(true);
-  const checkId = useRef(0);
-
-  useEffect(() => {
-    // StrictMode가 확인을 취소했더라도 다시 마운트되면 처음부터 기다린다
-    isWaitingFrame.current = true;
-    return () => cancelAnimationFrame(checkId.current);
-  }, []);
-
-  useEffect(() => {
-    const canvas = gl.domElement;
-    const handleLost = (): void => onStatusChange("lost");
-    const handleRestored = (): void => {
-      isWaitingFrame.current = true;
-      invalidate();
-    };
-    canvas.addEventListener("webglcontextlost", handleLost);
-    canvas.addEventListener("webglcontextrestored", handleRestored);
-    return () => {
-      canvas.removeEventListener("webglcontextlost", handleLost);
-      canvas.removeEventListener("webglcontextrestored", handleRestored);
-    };
-  }, [gl, invalidate, onStatusChange]);
-
-  useFrame(() => {
-    if (!isWaitingFrame.current || gl.getContext().isContextLost()) return;
-    isWaitingFrame.current = false;
-    // useFrame은 그리기 직전에 불리므로, 다음 프레임에 실제로 그려졌는지 확인한다
-    checkId.current = requestAnimationFrame(() => {
-      if (!gl.getContext().isContextLost() && gl.info.render.calls > 0) onStatusChange("ready");
-    });
-  });
-  return null;
 }

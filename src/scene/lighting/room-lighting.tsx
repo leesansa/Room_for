@@ -16,10 +16,12 @@ const FILL_OFFSET = [3, 5, 6] as const;
 const SHADOW_EXTENT = 4.6;
 const SHADOW_MAP_PX = 1024;
 
-type RoomLightingProps = { time: TimeOfDay; center: readonly [number, number]; viewSide: 1 | -1 };
+type RoomLightingProps = { time: TimeOfDay; center: readonly [number, number]; viewSide: 1 | -1; /** 중심에서 이 거리까지 그림자를 그린다 */ shadowExtent?: number };
 
-export function RoomLighting({ time, center: [x, z], viewSide }: RoomLightingProps) {
+export function RoomLighting({ time, center: [x, z], viewSide, shadowExtent = SHADOW_EXTENT }: RoomLightingProps) {
   const mood = MOODS[time];
+  // 넓은 집에서도 해가 벽 바깥에 있도록 거리와 범위를 함께 늘린다
+  const scale = shadowExtent / SHADOW_EXTENT;
   const target = useMemo(() => new Object3D(), []);
   return (
     <>
@@ -27,7 +29,7 @@ export function RoomLighting({ time, center: [x, z], viewSide }: RoomLightingPro
       <hemisphereLight args={[mood.skyColor, mood.groundColor, mood.skyIntensity]} />
       <directionalLight position={[x + FILL_OFFSET[0] * viewSide, FILL_OFFSET[1], z + FILL_OFFSET[2]]} target={target} intensity={mood.fillIntensity} />
       <directionalLight
-        position={[x + SUN_OFFSET[0] * viewSide, SUN_OFFSET[1], z + SUN_OFFSET[2]]}
+        position={[x + SUN_OFFSET[0] * scale * viewSide, SUN_OFFSET[1] * scale, z + SUN_OFFSET[2] * scale]}
         target={target}
         color={mood.sunColor}
         intensity={mood.sunIntensity}
@@ -36,7 +38,7 @@ export function RoomLighting({ time, center: [x, z], viewSide }: RoomLightingPro
         shadow-normalBias={0.02}
         shadow-bias={-0.0005}
       >
-        <orthographicCamera attach="shadow-camera" args={[-SHADOW_EXTENT, SHADOW_EXTENT, SHADOW_EXTENT, -SHADOW_EXTENT, 0.5, 16]} />
+        <orthographicCamera attach="shadow-camera" args={[-shadowExtent, shadowExtent, shadowExtent, -shadowExtent, 0.5, 16 * scale]} />
       </directionalLight>
     </>
   );

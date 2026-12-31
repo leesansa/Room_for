@@ -2,7 +2,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { type RefObject, useEffect, useImperativeHandle, useRef } from "react";
 import { MathUtils, OrthographicCamera } from "three";
 import { getViewSide } from "@/domain/floorplan/view-side";
-import { getFloorplanBounds } from "@/domain/floorplan/wall-shape";
+import { type Bounds, getFloorplanBounds } from "@/domain/floorplan/wall-shape";
 import { degToRad } from "@/domain/placement/rotation";
 import type { Floorplan } from "@/domain/schema/floorplan";
 
@@ -14,16 +14,24 @@ const CAMERA_DISTANCE = 20;
 const DRAG_DEG_PER_PX = 0.3;
 const ROTATE_DAMPING = 9;
 const SETTLE_EPSILON_DEG = 0.05;
+const SETTLE_EPSILON_M = 0.005;
+const SETTLE_EPSILON_ZOOM = 0.002;
 const MAX_FRAME_DELTA_S = 1 / 30;
 const FRAME_PADDING = 0.9;
 
 export type CameraHandle = { rotateBy: (deltaDeg: number) => void };
-type DollhouseCameraProps = { floorplan: Floorplan; isMotionReduced: boolean; handleRef: RefObject<CameraHandle | null> };
+type DollhouseCameraProps = {
+  floorplan: Floorplan;
+  /** 크게 볼 영역. 바뀌면 부드럽게 다가가고, 없으면 도면 전체를 바로 맞춘다 */
+  focus?: Bounds;
+  isMotionReduced: boolean;
+  handleRef: RefObject<CameraHandle | null>;
+};
 
 const clampAzimuth = (deg: number, baseDeg: number): number =>
   MathUtils.clamp(deg, baseDeg - AZIMUTH_LIMIT_DEG, baseDeg + AZIMUTH_LIMIT_DEG);
 
-export function DollhouseCamera({ floorplan, isMotionReduced, handleRef }: DollhouseCameraProps) {
+export function DollhouseCamera({ floorplan, focus, isMotionReduced, handleRef }: DollhouseCameraProps) {
   const invalidate = useThree((state) => state.invalidate);
   const element = useThree((state) => state.gl.domElement);
   const size = useThree((state) => state.size);
@@ -31,7 +39,7 @@ export function DollhouseCamera({ floorplan, isMotionReduced, handleRef }: Dollh
   const current = useRef(baseDeg);
   const goal = useRef(baseDeg);
 
-  const { min, max } = getFloorplanBounds(floorplan);
+  const { min, max } = focus ?? getFloorplanBounds(floorplan);
   const spanX = max[0] - min[0];
   const spanZ = max[1] - min[1];
   const height = floorplan.ceilingHeight;
@@ -43,6 +51,17 @@ export function DollhouseCamera({ floorplan, isMotionReduced, handleRef }: Dollh
   );
   const centerX = (min[0] + max[0]) / 2;
   const centerZ = (min[1] + max[1]) / 2;
+
+  const view = useRef({ x: centerX, z: centerZ, zoom });
+  // 처음 열거나 화면 크기가 바뀔 때는 바로 맞추고, 볼 영역이 바뀔 때만 다가간다
+  const lastFocus = useRef(focus);
+  const isApproaching = useRef(false);
+  useEffect(() => {
+    if (lastFocus.current === focus) return;
+    lastFocus.current = focus;
+    isApproaching.current = true;
+    invalidate();
+  }, [focus, invalidate]);
 
   useImperativeHandle(handleRef, () => ({
     rotateBy: (deltaDeg) => {
@@ -94,21 +113,30 @@ export function DollhouseCamera({ floorplan, isMotionReduced, handleRef }: Dollh
     const next = isMotionReduced
       ? goal.current
       : MathUtils.damp(current.current, goal.current, ROTATE_DAMPING, Math.min(delta, MAX_FRAME_DELTA_S));
-    const isSettled = Math.abs(next - goal.current) < SETTLE_EPSILON_DEG;
-    current.current = isSettled ? goal.current : next;
+    const isRotated = Math.abs(next - goal.current) < SETTLE_EPSILON_DEG;
+    current.current = isRotated ? goal.current : next;
+
+    const { current: shown } = view;
+    const isFramed = !isApproaching.current || isMotionReduced
+      || (Math.abs(shown.zoom / zoom - 1) < SETTLE_EPSILON_ZOOM && Math.hypot(shown.x - centerX, shown.z - centerZ) < SETTLE_EPSILON_M);
+    if (isFramed) isApproaching.current = false;
+    const step = Math.min(delta, MAX_FRAME_DELTA_S);
+    shown.x = isFramed ? centerX : MathUtils.damp(shown.x, centerX, ROTATE_DAMPING, step);
+    shown.z = isFramed ? centerZ : MathUtils.damp(shown.z, centerZ, ROTATE_DAMPING, step);
+    shown.zoom = isFramed ? zoom : MathUtils.damp(shown.zoom, zoom, ROTATE_DAMPING, step);
 
     const azimuth = degToRad(current.current);
     const flat = Math.cos(ELEVATION_RAD) * CAMERA_DISTANCE;
     camera.position.set(
-      centerX + Math.sin(azimuth) * flat,
+      shown.x + Math.sin(azimuth) * flat,
       height / 2 + Math.sin(ELEVATION_RAD) * CAMERA_DISTANCE,
-      centerZ + Math.cos(azimuth) * flat,
+      shown.z + Math.cos(azimuth) * flat,
     );
-    camera.lookAt(centerX, height / 2, centerZ);
-    camera.zoom = zoom;
+    camera.lookAt(shown.x, height / 2, shown.z);
+    camera.zoom = shown.zoom;
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
-    if (!isSettled) invalidate();
+    if (!isRotated || !isFramed) invalidate();
   });
 
   return null;

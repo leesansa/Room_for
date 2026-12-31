@@ -51,7 +51,7 @@ const config = [
   { files: ["src/scene/**"], rules: packages("next|zustand") },
   {
     files: ["src/features/**"],
-    ignores: ["src/features/*/viewer-canvas.tsx"],
+    ignores: ["src/features/*/*-canvas.tsx"],
     rules: packages("three|@react-three"),
   },
 ];
