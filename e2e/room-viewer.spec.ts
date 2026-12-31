@@ -238,6 +238,16 @@ test("출처 페이지는 GLB 가구의 제작자와 라이선스를 보여 주�
   await expect(page.getByRole("heading", { level: 1 })).toContainText("반려묘 집사");
 });
 
+for (const path of [`${FLOORPLAN}/cat`, "/custom/cat"]) {
+  test(`${path}에서 스크롤하지 않고 도면으로 집 만들기로 갈 수 있다`, async ({ page }) => {
+    await openRoom(page, path);
+    const link = page.getByRole("link", { name: "도면으로 우리 집 만들기" });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await link.click();
+    await expect(page).toHaveURL(/\/homes\/mine$/);
+  });
+}
+
 for (const path of [`${FLOORPLAN}/cat`, "/custom/cat", "/homes/three-room"]) {
   test(`${path}에서 로고를 누르면 메인 화면으로 간다`, async ({ page }) => {
     await openRoom(page, path);

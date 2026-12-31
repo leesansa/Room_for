@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "tv-stand-160",
+  "name": "TV장",
+  "shape": "sideboard",
+  "dimensions": {
+    "w": 1.6,
+    "d": 0.4,
+    "h": 0.42
+  },
+  "model": {
+    "src": "/models/tv-stand-160.173bcff7.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

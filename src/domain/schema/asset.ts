@@ -5,9 +5,9 @@ import { IdSchema, LengthSchema } from "./common";
 export const FurnitureShapeSchema = z.enum([
   "bar-table", "basin", "bed", "blender", "books", "bookcase", "cardboard-box", "cat", "cat-hammock",
   "cat-step", "cat-tower", "chair", "coat-rack", "coffee-machine", "coffee-table", "desk", "floor-lamp",
-  "fridge", "kitchen-counter", "kitchen-upper", "lounge-chair", "monitor", "plant", "pouf", "radio",
+  "fridge", "kitchen-counter", "kitchen-upper", "lounge-chair", "low-table", "monitor", "plant", "pouf", "radio",
   "rug", "rug-round", "shoe-cabinet", "shower", "sideboard", "sofa", "speaker", "stool", "table-lamp",
-  "toaster", "toilet", "trash-can", "wall-shelf",
+  "toaster", "toilet", "trash-can", "tv", "wall-shelf", "wardrobe",
 ]);
 export type FurnitureShape = z.infer<typeof FurnitureShapeSchema>;
 

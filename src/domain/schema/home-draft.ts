@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { IdSchema, LengthSchema, Vec2Schema } from "./common";
+import { IdSchema, LengthSchema, RoomKindSchema, Vec2Schema } from "./common";
 import { FloorMaterialSchema } from "./floorplan";
 
 const lineOnWall = { id: IdSchema, from: Vec2Schema, to: Vec2Schema };
@@ -19,6 +19,8 @@ export const HomeDraftSchema = z.strictObject({
   rooms: z.array(z.strictObject({
     id: IdSchema,
     name: z.string().min(1),
+    /** 가구를 고르는 기준. 전에 저장한 집에는 없다 */
+    kind: RoomKindSchema.optional(),
     floorMaterial: FloorMaterialSchema,
     /** 벽 중심선을 화면 기준 시계방향으로 돈 꼭짓점 */
     corners: z.array(Vec2Schema).min(4),

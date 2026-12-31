@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { RoomKindSchema } from "./common";
 
 const PointSchema = z.object({ x: z.number(), y: z.number() });
 
@@ -7,7 +8,7 @@ export const PlanReadingSchema = z.object({
   isFloorplan: z.boolean(),
   rooms: z.array(z.object({
     name: z.string(),
-    kind: z.enum(["living", "bedroom", "kitchen", "bathroom", "entrance", "balcony", "utility", "storage", "hallway", "other"]),
+    kind: RoomKindSchema,
     corners: z.array(PointSchema),
   })),
   /** 발코니를 확장해 방에 넣은 자리의 마주 보는 두 꼭짓점 */

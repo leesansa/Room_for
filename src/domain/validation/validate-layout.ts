@@ -13,15 +13,15 @@ import type { PlacedItem } from "../schema/placed-item";
 /** 문을 열고 드나드는 데 필요한 최소 깊이 */
 const DOOR_CLEARANCE = 0.5;
 
-/** 문이 열리는 자리와 문 앞 통로 */
+/** 문이 열리는 자리와 문·통로 앞 */
 export function getDoorZones(floorplan: Floorplan): { id: string; zone: Footprint; height: number }[] {
   return floorplan.walls.flatMap((wall) => {
     const shape = buildWallShape(floorplan, wall);
     return wall.openings.flatMap((opening) => {
-      if (opening.type !== "door") return [];
+      if (opening.type === "window") return [];
       const half = wall.thickness / 2;
-      const leftDepth = half + (opening.swing === "left" ? opening.width : DOOR_CLEARANCE);
-      const rightDepth = half + (opening.swing === "right" ? opening.width : DOOR_CLEARANCE);
+      const leftDepth = half + (opening.type === "door" && opening.swing === "left" ? opening.width : DOOR_CLEARANCE);
+      const rightDepth = half + (opening.type === "door" && opening.swing === "right" ? opening.width : DOOR_CLEARANCE);
       const end = opening.offset + opening.width;
       return [{
         id: opening.id,

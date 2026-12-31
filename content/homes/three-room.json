@@ -15,6 +15,7 @@
     {
       "id": "living",
       "name": "거실",
+      "kind": "living",
       "floorMaterial": "oak",
       "corners": [
         [311, 416],
@@ -34,6 +35,7 @@
     {
       "id": "kitchen",
       "name": "주방",
+      "kind": "kitchen",
       "floorMaterial": "tile",
       "corners": [
         [733, 737],
@@ -45,6 +47,7 @@
     {
       "id": "bedroom-1",
       "name": "방 1",
+      "kind": "bedroom",
       "floorMaterial": "oak",
       "corners": [
         [60, 256],
@@ -56,6 +59,7 @@
     {
       "id": "bedroom-2",
       "name": "방 2",
+      "kind": "bedroom",
       "floorMaterial": "oak",
       "corners": [
         [186, 556],
@@ -67,6 +71,7 @@
     {
       "id": "bedroom-3",
       "name": "방 3",
+      "kind": "bedroom",
       "floorMaterial": "oak",
       "corners": [
         [530, 256],
@@ -78,6 +83,7 @@
     {
       "id": "dressing",
       "name": "드레스룸",
+      "kind": "storage",
       "floorMaterial": "oak",
       "corners": [
         [60, 107],
@@ -89,6 +95,7 @@
     {
       "id": "bath-1",
       "name": "욕실 1",
+      "kind": "bathroom",
       "floorMaterial": "tile",
       "corners": [
         [212, 107],
@@ -100,6 +107,7 @@
     {
       "id": "bath-2",
       "name": "욕실 2",
+      "kind": "bathroom",
       "floorMaterial": "tile",
       "corners": [
         [311, 256],
@@ -111,6 +119,7 @@
     {
       "id": "utility",
       "name": "다용도실",
+      "kind": "utility",
       "floorMaterial": "tile",
       "corners": [
         [361, 107],

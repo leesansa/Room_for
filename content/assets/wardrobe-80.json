@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "wardrobe-80",
+  "name": "작은 옷장",
+  "shape": "wardrobe",
+  "dimensions": {
+    "w": 0.8,
+    "d": 0.6,
+    "h": 2
+  },
+  "model": {
+    "src": "/models/wardrobe-80.9a6d0b32.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

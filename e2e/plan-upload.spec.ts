@@ -46,6 +46,7 @@ test("도면과 평수로 집을 만들고, 새로고침해도 남고, 바로 �
   await expect(page.getByText("뺀 것: 문과 창문 1개")).toBeVisible();
   await expect(page.locator('[data-stage="ready"]')).toBeVisible();
   await expect(page.getByRole("button", { name: /^발코니/ })).toBeVisible();
+  await expect(page.getByText("침실과 거실에 가구를 놓았어요")).toBeVisible();
   expect((sent as Buffer | null)?.subarray(0, 3).toString("hex")).toBe("ffd8ff");
 
   await page.reload();

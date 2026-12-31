@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "bed-160",
+  "name": "2인용 침대",
+  "shape": "bed",
+  "dimensions": {
+    "w": 1.6,
+    "d": 2.05,
+    "h": 0.85
+  },
+  "model": {
+    "src": "/models/bed-160.806d8b14.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}
