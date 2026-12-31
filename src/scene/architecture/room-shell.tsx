@@ -3,6 +3,7 @@ import { Shape, ShapeGeometry } from "three";
 import { buildWallShape, getFloorplanBounds, getNode, wallPoint, type WallShape } from "@/domain/floorplan/wall-shape";
 import type { FloorMaterial, Floorplan, Opening, Room } from "@/domain/schema/floorplan";
 import type { Palette } from "@/domain/schema/preset";
+import { isTap } from "../furniture/item-hit-box";
 import { PartsMesh } from "../furniture/parts-mesh";
 import { getFloorMaterial, shadowOnlyMaterial, slabMaterial, wallTopMaterial } from "../materials/shared-materials";
 import { buildOpeningParts } from "./opening-parts";
@@ -15,9 +16,9 @@ const CEILING_THICKNESS = 0.05;
 /** 벽 윗면에 빛이 새어 줄무늬가 생기지 않도록 천장을 벽보다 넓게 덮는다 */
 const CEILING_OVERHANG = 0.4;
 
-type RoomShellProps = { floorplan: Floorplan; palette: Palette };
+type RoomShellProps = { floorplan: Floorplan; palette: Palette; onWallTap: () => void };
 
-export function RoomShell({ floorplan, palette }: RoomShellProps) {
+export function RoomShell({ floorplan, palette, onWallTap }: RoomShellProps) {
   const walls = useMemo(
     () => floorplan.walls
       .filter((wall) => !floorplan.cutawayWallIds.includes(wall.id))
@@ -42,7 +43,13 @@ export function RoomShell({ floorplan, palette }: RoomShellProps) {
       {floorplan.rooms.map((room) => (
         <Floor key={room.id} floorplan={floorplan} room={room} material={room.floorMaterial ?? palette.floorMaterial} />
       ))}
-      {walls.map((shape) => <WallMesh key={shape.wall.id} shape={shape} palette={palette} />)}
+      {/* 벽이 누름을 막지 않으면 벽 뒤에 가려진 가구가 선택된다 */}
+      <group onClick={(event) => {
+        event.stopPropagation();
+        if (isTap(event)) onWallTap();
+      }}>
+        {walls.map((shape) => <WallMesh key={shape.wall.id} shape={shape} palette={palette} />)}
+      </group>
     </>
   );
 }

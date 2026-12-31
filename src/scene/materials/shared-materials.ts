@@ -1,12 +1,14 @@
-import { CanvasTexture, MeshBasicMaterial, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace } from "three";
+import { CanvasTexture, LineBasicMaterial, MeshBasicMaterial, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace } from "three";
 import type { FloorMaterial } from "@/domain/schema/floorplan";
-import { PART_COLORS, SLAB_COLOR, WALL_TOP_COLOR } from "./colors";
+import { PART_COLORS, SELECTION_COLOR, SLAB_COLOR, WALL_TOP_COLOR } from "./colors";
 
 // 모듈이 소유하는 공유 머티리얼. 생성 후 바꾸거나 dispose하지 않는다
 export const furnitureMaterial = new MeshStandardMaterial({ vertexColors: true, roughness: 0.82 });
 export const glowMaterial = new MeshBasicMaterial({ color: PART_COLORS.glow });
 export const wallTopMaterial = new MeshStandardMaterial({ color: WALL_TOP_COLOR, roughness: 1 });
 export const slabMaterial = new MeshStandardMaterial({ color: SLAB_COLOR, roughness: 1 });
+/** 다른 가구에 가려져도 선택한 자리가 보인다 */
+export const selectionMaterial = new LineBasicMaterial({ color: SELECTION_COLOR, depthTest: false });
 /** 화면에는 그리지 않고 그림자만 드리운다. 천장이 없으면 햇빛이 방 전체를 덮는다 */
 export const shadowOnlyMaterial = new MeshBasicMaterial({ colorWrite: false, depthWrite: false });
 
