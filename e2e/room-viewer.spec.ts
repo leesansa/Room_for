@@ -169,6 +169,26 @@ test("프리셋을 연달아 누르면 마지막 선택만 남는다", async ({ 
   await expect(page.getByRole("radio", { name: "홈카페" })).toBeChecked();
 });
 
+test("가구 이동은 몇 프레임에 걸쳐 끝나고, 움직임 줄이기 설정이면 바로 바뀐다", async ({ page }) => {
+  await countDrawCalls(page);
+  await openRoom(page);
+  const names = ["재택근무", "반려묘 집사", "홈카페"];
+  const waitIdle = (): Promise<unknown> =>
+    page.waitForFunction(() => window.drawCounts.length > 20 && window.drawCounts.slice(-20).every((count) => count === 0));
+  const countFrames = async (name: string): Promise<number> => {
+    await page.evaluate(() => { window.drawCounts = []; });
+    await page.getByRole("radio", { name }).click();
+    await waitIdle();
+    return page.evaluate(() => window.drawCounts.filter((count) => count > 0).length);
+  };
+  // 모델을 모두 받아 두어 늦게 도착한 모델을 다시 그리는 프레임이 섞이지 않게 한다
+  for (const name of [...names, ...names]) await countFrames(name);
+
+  expect(await countFrames("반려묘 집사")).toBeGreaterThan(10);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await countFrames("홈카페")).toBeLessThanOrEqual(6);
+});
+
 test("가구 모델을 받지 못해도 방이 열리고 다시 받아 온다", async ({ page }) => {
   let requests = 0;
   await page.route("**/models/bed-110.*.glb", (route) => {
