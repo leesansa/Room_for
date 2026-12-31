@@ -72,10 +72,15 @@ export function RoomViewer({ bundle, initial, renderPanel }: RoomViewerProps) {
         </div>
       </header>
       <main className="flex-1 lg:grid lg:grid-cols-[33%_1fr] lg:grid-rows-[auto_auto_1fr]">
-        <h1 className="flex items-baseline gap-3 px-4 py-3 text-[2.25rem] leading-tight font-black tracking-tight lg:flex-col lg:gap-0 lg:px-12 lg:pt-9 lg:pb-7 lg:text-[4.5rem]">
-          {preset.title}
-          <span className="text-xl font-bold tracking-normal lg:text-[2.5rem]">{floorplan.name}</span>
-        </h1>
+        <div className="px-4 py-3 lg:px-12 lg:pt-9 lg:pb-7">
+          <h1 className="flex items-baseline gap-3 text-[2.25rem] leading-tight font-black tracking-tight lg:flex-col lg:gap-0 lg:text-[4.5rem]">
+            {preset.title}
+            <span className="text-xl font-bold tracking-normal lg:text-[2.5rem]">{floorplan.name}</span>
+          </h1>
+          <Link href="/homes/mine" className="mt-3 flex min-h-12 items-center justify-center rounded-lg bg-accent px-4 text-center font-bold text-surface transition-opacity hover:opacity-85 lg:mt-5 lg:min-h-14 lg:text-lg">
+            도면으로 우리 집 만들기
+          </Link>
+        </div>
         <div className="lg:sticky lg:top-0 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:flex lg:h-[calc(100dvh-5.875rem)] lg:min-h-[36rem] lg:flex-col">
           <div className="relative lg:min-h-0 lg:flex-1">
             <div className="stage-grid relative aspect-[1.25] overflow-hidden lg:aspect-auto lg:h-full">
@@ -97,7 +102,6 @@ export function RoomViewer({ bundle, initial, renderPanel }: RoomViewerProps) {
           <PlacementList placements={layout.placements} clearances={clearances} />
           <p className="mt-4 flex flex-wrap gap-x-6">
             <Link href="/homes/three-room" className="inline-flex min-h-11 items-center underline underline-offset-4">방 3개 아파트 보기</Link>
-            <Link href="/homes/mine" className="inline-flex min-h-11 items-center underline underline-offset-4">도면으로 우리 집 만들기</Link>
             <Link href="/credits" className="inline-flex min-h-11 items-center underline underline-offset-4">가구 모델 출처</Link>
           </p>
         </div>
