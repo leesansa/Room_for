@@ -1,0 +1,239 @@
+{
+  "id": "three-room",
+  "name": "방 3개 아파트",
+  "source": {
+    "title": "A Divided Apartment",
+    "author": "Hentengeer",
+    "url": "https://commons.wikimedia.org/wiki/File:A_Divided_Apartment_(%D7%93%D7%99%D7%A8%D7%94_%D7%9E%D7%97%D7%95%D7%9C%D7%A7%D7%AA).png",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.ko"
+  },
+  "areaSqm": 102,
+  "areaBasis": "outer",
+  "ceilingHeight": 2.4,
+  "rooms": [
+    {
+      "id": "living",
+      "name": "거실",
+      "floorMaterial": "oak",
+      "corners": [
+        [311, 416],
+        [530, 416],
+        [530, 498],
+        [795, 498],
+        [795, 623],
+        [1000, 623],
+        [1000, 737],
+        [733, 737],
+        [733, 983],
+        [435, 983],
+        [435, 556],
+        [311, 556]
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "주방",
+      "floorMaterial": "tile",
+      "corners": [
+        [733, 737],
+        [1000, 737],
+        [1000, 983],
+        [733, 983]
+      ]
+    },
+    {
+      "id": "bedroom-1",
+      "name": "방 1",
+      "floorMaterial": "oak",
+      "corners": [
+        [60, 256],
+        [311, 256],
+        [311, 556],
+        [60, 556]
+      ]
+    },
+    {
+      "id": "bedroom-2",
+      "name": "방 2",
+      "floorMaterial": "oak",
+      "corners": [
+        [186, 556],
+        [435, 556],
+        [435, 850],
+        [186, 850]
+      ]
+    },
+    {
+      "id": "bedroom-3",
+      "name": "방 3",
+      "floorMaterial": "oak",
+      "corners": [
+        [530, 256],
+        [826, 256],
+        [826, 498],
+        [530, 498]
+      ]
+    },
+    {
+      "id": "dressing",
+      "name": "드레스룸",
+      "floorMaterial": "oak",
+      "corners": [
+        [60, 107],
+        [212, 107],
+        [212, 256],
+        [60, 256]
+      ]
+    },
+    {
+      "id": "bath-1",
+      "name": "욕실 1",
+      "floorMaterial": "tile",
+      "corners": [
+        [212, 107],
+        [361, 107],
+        [361, 256],
+        [212, 256]
+      ]
+    },
+    {
+      "id": "bath-2",
+      "name": "욕실 2",
+      "floorMaterial": "tile",
+      "corners": [
+        [311, 256],
+        [530, 256],
+        [530, 416],
+        [311, 416]
+      ]
+    },
+    {
+      "id": "utility",
+      "name": "다용도실",
+      "floorMaterial": "tile",
+      "corners": [
+        [361, 107],
+        [530, 107],
+        [530, 256],
+        [361, 256]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "type": "door",
+      "id": "entrance",
+      "from": [912, 623],
+      "to": [842, 623],
+      "swing": "left"
+    },
+    {
+      "type": "door",
+      "id": "bedroom-1-door",
+      "from": [311, 548],
+      "to": [311, 487],
+      "swing": "left"
+    },
+    {
+      "type": "door",
+      "id": "bedroom-2-door",
+      "from": [418, 556],
+      "to": [354, 556],
+      "swing": "left"
+    },
+    {
+      "type": "door",
+      "id": "bedroom-3-door",
+      "from": [530, 490],
+      "to": [530, 428],
+      "swing": "right"
+    },
+    {
+      "type": "door",
+      "id": "bath-1-door",
+      "from": [212, 248],
+      "to": [212, 193],
+      "swing": "right"
+    },
+    {
+      "type": "door",
+      "id": "bath-2-door",
+      "from": [458, 416],
+      "to": [401, 416],
+      "swing": "right"
+    },
+    {
+      "type": "passage",
+      "id": "dressing-passage",
+      "from": [146, 256],
+      "to": [204, 256]
+    },
+    {
+      "type": "passage",
+      "id": "utility-passage",
+      "from": [400, 256],
+      "to": [460, 256]
+    },
+    {
+      "type": "passage",
+      "id": "kitchen-passage",
+      "from": [741, 737],
+      "to": [799, 737]
+    },
+    {
+      "type": "window",
+      "id": "bedroom-1-west",
+      "from": [60, 287],
+      "to": [60, 381]
+    },
+    {
+      "type": "window",
+      "id": "bedroom-1-south",
+      "from": [76, 556],
+      "to": [170, 556]
+    },
+    {
+      "type": "window",
+      "id": "bedroom-2-west",
+      "from": [186, 732],
+      "to": [186, 826]
+    },
+    {
+      "type": "window",
+      "id": "bedroom-2-south",
+      "from": [208, 850],
+      "to": [303, 850]
+    },
+    {
+      "type": "window",
+      "id": "living-window",
+      "from": [445, 983],
+      "to": [674, 983]
+    },
+    {
+      "type": "window",
+      "id": "kitchen-window",
+      "from": [830, 983],
+      "to": [924, 983]
+    },
+    {
+      "type": "window",
+      "id": "bedroom-3-window",
+      "from": [670, 256],
+      "to": [764, 256]
+    },
+    {
+      "type": "window",
+      "id": "bath-1-window",
+      "from": [306, 107],
+      "to": [353, 107]
+    },
+    {
+      "type": "window",
+      "id": "utility-window",
+      "from": [530, 117],
+      "to": [530, 246]
+    }
+  ]
+}

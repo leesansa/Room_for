@@ -1,3 +1,4 @@
+import type { ThreeEvent } from "@react-three/fiber";
 import { useEffect, useMemo } from "react";
 import { Shape, ShapeGeometry } from "three";
 import { buildWallShape, getFloorplanBounds, getNode, wallPoint, type WallShape } from "@/domain/floorplan/wall-shape";
@@ -54,18 +55,22 @@ export function RoomShell({ floorplan, palette, onWallTap }: RoomShellProps) {
   );
 }
 
-function Floor({ floorplan, room, material }: { floorplan: Floorplan; room: Room; material: FloorMaterial }) {
-  const geometry = useMemo(() => {
-    const shape = new Shape();
-    room.boundary.map((id) => getNode(floorplan, id)).forEach(([x, z], i) => {
-      // Shape의 Y를 -z로 두고 눕혀야 좌우가 뒤집히지 않는다
-      if (i === 0) shape.moveTo(x, -z);
-      else shape.lineTo(x, -z);
-    });
-    return new ShapeGeometry(shape).rotateX(-Math.PI / 2);
-  }, [floorplan, room]);
+export function buildRoomShape(floorplan: Floorplan, room: Room): Shape {
+  const shape = new Shape();
+  room.boundary.map((id) => getNode(floorplan, id)).forEach(([x, z], i) => {
+    // Shape의 Y를 -z로 두고 눕혀야 좌우가 뒤집히지 않는다
+    if (i === 0) shape.moveTo(x, -z);
+    else shape.lineTo(x, -z);
+  });
+  return shape;
+}
+
+type FloorProps = { floorplan: Floorplan; room: Room; material: FloorMaterial; onClick?: (event: ThreeEvent<MouseEvent>) => void };
+
+export function Floor({ floorplan, room, material, onClick }: FloorProps) {
+  const geometry = useMemo(() => new ShapeGeometry(buildRoomShape(floorplan, room)).rotateX(-Math.PI / 2), [floorplan, room]);
   useEffect(() => () => geometry.dispose(), [geometry]);
-  return <mesh geometry={geometry} material={getFloorMaterial(material)} receiveShadow dispose={null} />;
+  return <mesh geometry={geometry} material={getFloorMaterial(material)} receiveShadow onClick={onClick} dispose={null} />;
 }
 
 function WallMesh({ shape, palette }: { shape: WallShape; palette: Palette }) {

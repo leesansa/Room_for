@@ -17,6 +17,7 @@ export function buildOpeningParts(opening: Opening, wall: Wall): Part[] {
       { kind: "box", size: [0.12, 0.03, 0.12], at: [opening.hinge === "start" ? width / 2 - 0.14 : -width / 2 + 0.14, 0.95, 0], color: "dark" },
     ];
   }
+  if (opening.type === "passage") return [];
   const y = opening.sillHeight;
   const vertical = (x: number, thickness: number): Part =>
     ({ kind: "box", size: [thickness, height, depth * 0.6], at: [x, y, 0], color: "wood" });

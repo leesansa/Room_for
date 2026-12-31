@@ -15,6 +15,8 @@ const openingBase = {
 
 const OpeningSchema = z.discriminatedUnion("type", [
   z.strictObject({ ...openingBase, type: z.literal("window"), sillHeight: LengthSchema }),
+  /** 문짝 없이 뚫린 통로 */
+  z.strictObject({ ...openingBase, type: z.literal("passage") }),
   z.strictObject({
     ...openingBase,
     type: z.literal("door"),
