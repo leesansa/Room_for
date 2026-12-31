@@ -11,10 +11,11 @@ import { PresetSchema } from "@/domain/schema/preset";
 import type { RoomBundle } from "@/domain/schema/room-bundle";
 
 const CONTENT_ROOT = join(process.cwd(), "content");
-/** 화면에 보이는 순서이며 첫 번째가 기본 프리셋이다 */
-const PRESET_ORDER = ["wfh", "cat", "home-cafe"];
 
 export const DEFAULT_FLOORPLAN_ID = "studio-6py";
+export const DEFAULT_PRESET_ID = "wfh";
+/** 화면에 보이는 순서이며 첫 번째가 기본 프리셋이다 */
+const PRESET_ORDER = [DEFAULT_PRESET_ID, "cat", "home-cafe"];
 
 async function listIds(folder: string): Promise<string[]> {
   const files = await readdir(join(CONTENT_ROOT, folder));
@@ -25,6 +26,14 @@ async function readContent<T extends z.ZodType>(path: string, schema: T): Promis
   const parsed = schema.safeParse(JSON.parse(await readFile(join(CONTENT_ROOT, `${path}.json`), "utf8")));
   if (!parsed.success) throw new Error(`content/${path}.json: ${parsed.error.message}`);
   return parsed.data;
+}
+
+/** 빌드할 때 미리 만들 도면과 프리셋 조합 */
+export async function listRooms(): Promise<{ floorplanId: string; presetId: string }[]> {
+  const floorplanIds = await listIds("floorplans");
+  const rooms = await Promise.all(floorplanIds.map(async (floorplanId) =>
+    (await listIds(`layouts/${floorplanId}`)).map((presetId) => ({ floorplanId, presetId }))));
+  return rooms.flat();
 }
 
 /** 도면 하나를 보여 주는 데 필요한 데이터만 모은다. 없는 도면이면 null */

@@ -1,12 +1,13 @@
 import { expect, type Page, test } from "@playwright/test";
 
-const ROOM = "/rooms/studio-6py";
+const FLOORPLAN = "/rooms/studio-6py";
+const ROOM = `${FLOORPLAN}/wfh`;
 /** docs/02 X-6의 모바일 드로우콜 예산. 그림자 패스까지 합친 프레임 하나 기준 */
 const MAX_DRAW_CALLS = 100;
 
 const stage = (page: Page, status: string) => page.locator(`[data-stage="${status}"]`);
-const openRoom = async (page: Page, query = ""): Promise<void> => {
-  await page.goto(`${ROOM}${query}`);
+const openRoom = async (page: Page, path = ROOM): Promise<void> => {
+  await page.goto(path);
   await expect(stage(page, "ready")).toBeVisible();
 };
 
@@ -47,11 +48,11 @@ test("기본 주소는 재택근무 방을 콘솔 오류 없이 연다", async (
 });
 
 test("키보드로 프리셋을 바꾸면 주소, 제목, 가구 배치가 함께 바뀐다", async ({ page }) => {
-  await openRoom(page, "?utm_source=test");
+  await openRoom(page, `${ROOM}?utm_source=test`);
   await page.getByRole("radio", { name: "재택근무" }).focus();
   await page.keyboard.press("ArrowRight");
   await page.keyboard.press("ArrowRight");
-  await expect(page).toHaveURL(/utm_source=test&preset=home-cafe/);
+  await expect(page).toHaveURL(/\/home-cafe\?utm_source=test$/);
   await expect(page).toHaveTitle(/홈카페/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("홈카페");
   await expect(page.getByRole("term").filter({ hasText: "바 테이블" })).toBeVisible();
@@ -59,21 +60,28 @@ test("키보드로 프리셋을 바꾸면 주소, 제목, 가구 배치가 함�
 });
 
 test("공유 주소는 같은 프리셋을 서버 HTML부터 보여 준다", async ({ page, request }) => {
-  const html = await (await request.get(`${ROOM}?preset=cat`)).text();
+  const html = await (await request.get(`${FLOORPLAN}/cat`)).text();
   expect(html).toContain("반려묘 집사 배치");
   const imagePath = /property="og:image" content="https?:\/\/[^/"]+([^"]+)"/.exec(html)?.[1] ?? "";
   expect(imagePath).toContain("cat");
   expect((await request.get(imagePath)).headers()["content-type"]).toBe("image/jpeg");
-  await openRoom(page, "?preset=cat");
+  await openRoom(page, `${FLOORPLAN}/cat`);
   await expect(page.getByRole("radio", { name: "반려묘 집사" })).toBeChecked();
 });
 
-test("잘못된 프리셋은 기본값으로, 없는 도면은 404로 처리한다", async ({ page }) => {
-  await openRoom(page, "?preset=../../etc");
-  await expect(page.getByRole("radio", { name: "재택근무" })).toBeChecked();
-  const response = await page.goto("/rooms/none");
-  expect(response?.status()).toBe(404);
-  await expect(page.getByRole("link", { name: "6평 원룸 보러 가기" })).toBeVisible();
+test("예전 쿼리 주소는 프리셋 주소로 넘기고 잘못된 값은 기본 프리셋으로 연다", async ({ page }) => {
+  await openRoom(page, `${FLOORPLAN}?preset=cat&utm_source=test`);
+  await expect(page).toHaveURL(/\/cat\?utm_source=test$/);
+  await expect(page.getByRole("radio", { name: "반려묘 집사" })).toBeChecked();
+  await openRoom(page, `${FLOORPLAN}?preset=../../etc`);
+  await expect(page).toHaveURL(/\/wfh$/);
+});
+
+test("없는 도면과 프리셋은 404로 처리한다", async ({ page }) => {
+  for (const path of ["/rooms/none", "/rooms/none/wfh", `${FLOORPLAN}/none`]) {
+    expect((await page.goto(path))?.status()).toBe(404);
+    await expect(page.getByRole("link", { name: "6평 원룸 보러 가기" })).toBeVisible();
+  }
 });
 
 test("WebGL을 쓸 수 없어도 도면과 프리셋 전환이 동작한다", async ({ page }) => {
@@ -101,7 +109,7 @@ test("사전 검사 뒤 실제 캔버스 생성만 실패해도 도면으로 바
 
 test("밖에서 주소가 바뀌거나 뒤로 가면 방도 따라 바뀐다", async ({ page }) => {
   await openRoom(page);
-  await page.evaluate(() => window.history.pushState(null, "", "?preset=cat"));
+  await page.evaluate(() => window.history.pushState(null, "", "cat"));
   await expect(page.getByRole("radio", { name: "반려묘 집사" })).toBeChecked();
   await page.goBack();
   await expect(page.getByRole("radio", { name: "재택근무" })).toBeChecked();
@@ -112,7 +120,7 @@ test("프리셋을 연달아 누르면 마지막 선택만 남는다", async ({ 
   await page.evaluate(() => {
     for (const id of ["cat", "home-cafe", "wfh", "cat", "home-cafe"]) document.querySelector<HTMLInputElement>(`input[value="${id}"]`)?.click();
   });
-  await expect(page).toHaveURL(/preset=home-cafe/);
+  await expect(page).toHaveURL(/\/home-cafe$/);
   await expect(page).toHaveTitle(/홈카페/);
   await expect(page.getByRole("radio", { name: "홈카페" })).toBeChecked();
 });

@@ -58,7 +58,8 @@ Room_for/
 │  │  ├─ globals.css
 │  │  ├─ sitemap.ts
 │  │  ├─ rooms/[floorplanId]/
-│  │  │  ├─ page.tsx                  # 데이터 조회 + generateMetadata
+│  │  │  ├─ page.tsx                  # 기본 프리셋 주소로 이동
+│  │  │  ├─ [presetId]/page.tsx       # 데이터 조회 + generateMetadata
 │  │  │  ├─ error.tsx
 │  │  │  └─ not-found.tsx
 │  │  ├─ credits/page.tsx

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useStore } from "zustand";
 import { measureClearances } from "@/domain/placement/clearance";
@@ -25,13 +25,13 @@ export function RoomViewer({ bundle, initial }: RoomViewerProps) {
   const variant = variants.find(({ preset }) => preset.id === presetId) ?? variants[0];
   const { preset, layout } = variant;
 
-  // 뒤로 가기처럼 밖에서 주소가 바뀌면 따라간다. searchParams는 늦게 갱신되어
+  // 뒤로 가기처럼 밖에서 주소가 바뀌면 따라간다. pathname은 늦게 갱신되어
   // 연속 선택을 되돌릴 수 있으므로 신호로만 쓰고 값은 현재 주소에서 읽는다
-  const searchParams = useSearchParams();
+  const pathname = usePathname();
   useEffect(() => {
     const { preset: linked } = resolveVariantFromUrl(window.location.href, variants);
     store.getState().selectPreset(linked.id);
-  }, [store, variants, searchParams]);
+  }, [store, variants, pathname]);
 
   useEffect(() => store.subscribe((state, previous) => {
     // 프리셋을 비교할 때마다 뒤로 가기 기록이 쌓이지 않게 한다
