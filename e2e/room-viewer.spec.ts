@@ -237,3 +237,21 @@ test("출처 페이지는 GLB 가구의 제작자와 라이선스를 보여 주�
   await expect(stage(page, "ready")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("반려묘 집사");
 });
+
+for (const path of [`${FLOORPLAN}/cat`, "/custom/cat", "/homes/three-room"]) {
+  test(`${path}에서 로고를 누르면 메인 화면으로 간다`, async ({ page }) => {
+    await openRoom(page, path);
+    await page.getByRole("link", { name: "Room For", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${ROOM}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("재택근무");
+  });
+}
+
+test("프리셋을 바꾼 뒤에도 로고를 누르면 처음 프리셋으로 돌아간다", async ({ page }) => {
+  await openRoom(page);
+  await page.getByRole("radio", { name: "홈카페" }).click();
+  await expect(page).toHaveURL(/\/home-cafe$/);
+  await page.getByRole("link", { name: "Room For", exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${ROOM}$`));
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("재택근무");
+});

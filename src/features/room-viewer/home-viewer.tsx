@@ -60,7 +60,7 @@ export function HomeViewer({ source: original, notice, onReplace }: HomeViewerPr
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="flex items-center justify-between border-b border-line px-4 lg:h-[5.875rem] lg:px-12">
-        <p className="py-3 text-[1.75rem] font-extrabold tracking-tight lg:text-[2.75rem]">Room For</p>
+        <Link href="/" className="py-3 text-[1.75rem] font-extrabold tracking-tight lg:text-[2.75rem]">Room For</Link>
         <Link href="/" className={LINK_CLASS}>원룸 보러 가기</Link>
       </header>
       <main className="flex-1 lg:grid lg:grid-cols-[33%_1fr] lg:grid-rows-[auto_1fr]">
