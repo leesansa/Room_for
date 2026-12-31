@@ -12,8 +12,13 @@ const openRoom = async (page: Page, path = ROOM): Promise<void> => {
 };
 
 declare global {
-  interface Window { drawCounts: number[] }
+  interface Window { drawCounts: number[]; vaq?: [string, { path?: string }?][] }
 }
+
+test.beforeEach(async ({ page }) => {
+  // Vercel 밖에는 통계 스크립트가 없고, 배포 주소를 검사할 때는 방문으로 세지 않아야 한다
+  await page.route("**/_vercel/insights/**", (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
+});
 
 /** 프레임마다 WebGL 드로우콜 수를 기록한다 */
 const countDrawCalls = (page: Page): Promise<unknown> => page.addInitScript(() => {
@@ -57,6 +62,14 @@ test("키보드로 프리셋을 바꾸면 주소, 제목, 가구 배치가 함�
   await expect(page.getByRole("heading", { level: 1 })).toContainText("홈카페");
   await expect(page.getByRole("term").filter({ hasText: "바 테이블" })).toBeVisible();
   await expect(page.getByRole("term").filter({ hasText: "스툴 뒤 통로" })).toBeVisible();
+});
+
+test("프리셋을 바꿀 때마다 그 주소의 조회로 한 번씩 집계한다", async ({ page }) => {
+  await openRoom(page);
+  await page.getByRole("radio", { name: "반려묘 집사" }).click();
+  await expect(page).toHaveURL(/\/cat$/);
+  await expect.poll(() => page.evaluate(() =>
+    window.vaq?.flatMap(([name, data]) => (name === "pageview" ? [data?.path] : [])))).toEqual([ROOM, `${FLOORPLAN}/cat`]);
 });
 
 test("공유 주소는 같은 프리셋을 서버 HTML부터 보여 준다", async ({ page, request }) => {
