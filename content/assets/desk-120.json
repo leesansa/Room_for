@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "desk-120",
+  "name": "작은 데스크",
+  "shape": "desk",
+  "dimensions": {
+    "w": 1.2,
+    "d": 0.6,
+    "h": 0.73
+  },
+  "model": {
+    "src": "/models/desk-120.f786195d.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

@@ -15,6 +15,9 @@ const DIMENSION_GAP = 42;
 /** 오른쪽은 바깥으로 열리는 현관문의 궤적까지 담는다 */
 const PADDING = { left: 98, right: 102, top: 14, bottom: 64 };
 
+/** 남쪽으로 열리는 현관문의 궤적과 치수선이 겹치지 않게 내리는 거리 */
+const SOUTH_DOOR_GAP = 80;
+
 const px = (value: number): number => Math.round(value * SCALE * 10) / 10;
 const toPoint = ([x, z]: Vec2): string => `${px(x)},${px(z)}`;
 
@@ -38,12 +41,15 @@ export function FloorplanSvg({ floorplan, items, clearances, selectedItemId, lab
   const [x0, z0, x1, z1] = [px(min[0]), px(min[1]), px(max[0]), px(max[1])];
   const width = x1 - x0;
   const depth = z1 - z0;
-  const bottom = z1 + DIMENSION_GAP;
+  const hasSouthDoor = walls.some(({ wall, start, dir }) =>
+    start[1] === max[1] && dir[1] === 0 && wall.openings.some(({ type }) => type === "door"));
+  const doorGap = hasSouthDoor ? SOUTH_DOOR_GAP : 0;
+  const bottom = z1 + DIMENSION_GAP + doorGap;
   const left = x0 - DIMENSION_GAP;
 
   return (
     <svg
-      viewBox={`${x0 - PADDING.left} ${z0 - PADDING.top} ${width + PADDING.left + PADDING.right} ${depth + PADDING.top + PADDING.bottom}`}
+      viewBox={`${x0 - PADDING.left} ${z0 - PADDING.top} ${width + PADDING.left + PADDING.right} ${depth + PADDING.top + PADDING.bottom + doorGap}`}
       role="img"
       aria-label={label}
       className={className}

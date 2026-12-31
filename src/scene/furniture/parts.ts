@@ -200,8 +200,8 @@ const BUILDERS: Record<FurnitureShape, (size: Size) => Part[]> = {
     box([w, 0.05, d], [0, h - 0.05, 0], "wood"),
     ...legs(w, d, h - 0.05, 0.05, "dark"),
     box([w - 0.1, 0.03, 0.03], [0, 0.2, -d / 2 + 0.05], "dark"),
-    ...[-0.45, 0.4].map((x) => cylinder([0.08, 0.08, 0.08], [x, h, 0.05], "white")),
-    cylinder([0.12, 0.2, 0.12], [0.75, h, -0.05], "accent"),
+    ...[-0.225, 0.2].map((x) => cylinder([0.08, 0.08, 0.08], [x * w, h, 0.05], "white")),
+    cylinder([0.12, 0.2, 0.12], [0.375 * w, h, -0.05], "accent"),
   ],
   stool: ({ w, d, h }) => [
     ...legs(w, d, h - 0.05, 0.035, "dark"),

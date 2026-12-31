@@ -14,7 +14,7 @@ import type { PlacedItem } from "../schema/placed-item";
 const DOOR_CLEARANCE = 0.5;
 
 /** 문이 열리는 자리와 문 앞 통로 */
-function getDoorZones(floorplan: Floorplan): { id: string; zone: Footprint; height: number }[] {
+export function getDoorZones(floorplan: Floorplan): { id: string; zone: Footprint; height: number }[] {
   return floorplan.walls.flatMap((wall) => {
     const shape = buildWallShape(floorplan, wall);
     return wall.openings.flatMap((opening) => {

@@ -27,6 +27,7 @@ const MODELS = [
   { assetId: "chair-60", pieces: [{ file: "Chair Desk.glb", colors: { metalMedium: "steel", carpet: "dark" } }] },
   { assetId: "sofa-130", pieces: [{ file: "Lounge Sofa.glb", colors: { wood: "wood", carpet: "cream" } }] },
   { assetId: "desk-220", pieces: [{ file: "Desk.glb", colors: { wood: "wood", metal: "steel" } }] },
+  { assetId: "desk-120", pieces: [{ file: "Desk.glb", colors: { wood: "wood", metal: "steel" } }] },
   { assetId: "bookcase-110", pieces: [{ file: "Bookcase Closed Wide.glb", colors: { wood: "wood" } }] },
   { assetId: "monitor-80", pieces: [
     { file: "Computer Screen.glb", colors: { metalDark: "dark", metal: "screen" }, size: [0.8, 0.5, 0.2], at: [0, 0, -0.15] },
