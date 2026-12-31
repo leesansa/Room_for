@@ -28,7 +28,7 @@
 
 대표 가구 8종(침대, 의자, 소파, 데스크, 책장, 모니터, 스툴, 커피머신)이 GLB입니다. 더 바꾸려면 `scripts/convert-models.mjs`의 `MODELS`에 추가합니다. 캣타워, 해먹, 캣스텝은 맞는 CC0 모델을 찾지 못해 도형으로 둡니다.
 
-원본은 [Kenney Furniture Kit](https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z)(CC0)의 GLTF 묶음입니다. `assets-raw/kenney-furniture-kit/`에 풀고 `node scripts/convert-models.mjs`를 실행합니다. 받은 zip의 SHA-256은 `bb69f485bf3fe9699d84543ebfaf0f118dffb216e58cc58821ec413ae5ae4e77`입니다.
+원본은 [Kenney Furniture Kit](https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z)(CC0)의 GLTF 묶음입니다. `assets-raw/kenney-furniture-kit/`에 풀고 `node scripts/convert-models.mjs`를 실행합니다. 받은 zip의 SHA-256은 `bb69f485bf3fe9699d84543ebfaf0f118dffb216e58cc58821ec413ae5ae4e77`입니다. 출처와 라이선스는 `content/assets`의 `license`에 적고, `/credits`가 이 값을 읽어 보여 줍니다.
 
 ## 문서와 다른 점
 

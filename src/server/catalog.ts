@@ -3,7 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { cache } from "react";
 import type { z } from "zod";
-import { FurnitureAssetSchema } from "@/domain/schema/asset";
+import { FurnitureAssetSchema, type ModelLicense } from "@/domain/schema/asset";
 import { IdSchema } from "@/domain/schema/common";
 import { FloorplanSchema } from "@/domain/schema/floorplan";
 import { LayoutSchema } from "@/domain/schema/layout";
@@ -34,6 +34,20 @@ export async function listRooms(): Promise<{ floorplanId: string; presetId: stri
   const rooms = await Promise.all(floorplanIds.map(async (floorplanId) =>
     (await listIds(`layouts/${floorplanId}`)).map((presetId) => ({ floorplanId, presetId }))));
   return rooms.flat();
+}
+
+/** 같은 출처의 모델을 한 항목으로 묶는다 */
+export async function listModelCredits(): Promise<{ license: ModelLicense; itemNames: string[] }[]> {
+  const assets = await Promise.all((await listIds("assets")).map((id) => readContent(`assets/${id}`, FurnitureAssetSchema)));
+  const credits = new Map<string, { license: ModelLicense; itemNames: string[] }>();
+  for (const { name, model } of assets) {
+    if (!model) continue;
+    const key = JSON.stringify(model.license);
+    const credit = credits.get(key) ?? { license: model.license, itemNames: [] };
+    credit.itemNames.push(name);
+    credits.set(key, credit);
+  }
+  return [...credits.values()];
 }
 
 /** 도면 하나를 보여 주는 데 필요한 데이터만 모은다. 없는 도면이면 null */
