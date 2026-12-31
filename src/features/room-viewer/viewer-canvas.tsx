@@ -105,6 +105,7 @@ export function ViewerCanvas({ floorplan, variant, items, clearances, selectedIt
           items={items}
           hiddenWallIds={floorplan.cutawayWallIds}
           accentColor={preset.palette.accentColor}
+          isMotionReduced={isMotionReduced}
           selectedItemId={selectedItemId}
           onSelectItem={onSelectItem}
         />
