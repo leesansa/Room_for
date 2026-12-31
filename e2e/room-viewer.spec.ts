@@ -113,6 +113,19 @@ test("프리셋을 연달아 누르면 마지막 선택만 남는다", async ({ 
   await expect(page.getByRole("radio", { name: "홈카페" })).toBeChecked();
 });
 
+test("가구 모델을 받지 못해도 방이 열리고 다시 받아 온다", async ({ page }) => {
+  let requests = 0;
+  await page.route("**/models/bed-110.*.glb", (route) => {
+    requests += 1;
+    return requests === 1 ? route.abort() : route.continue();
+  });
+  const recovered = page.waitForResponse(/\/models\/bed-110\..*\.glb$/);
+  await openRoom(page);
+  expect((await recovered).ok()).toBe(true);
+  expect(requests).toBe(2);
+  await expect(stage(page, "ready")).toBeVisible();
+});
+
 test("컨텍스트를 잃으면 알리고 복원되면 다시 그린다", async ({ page }) => {
   await openRoom(page);
   const extension = await page.locator("canvas").evaluateHandle((canvas: HTMLCanvasElement) =>

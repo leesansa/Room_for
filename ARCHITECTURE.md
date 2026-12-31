@@ -14,17 +14,21 @@
 | 카메라 (D2) | 직교, 고도 35°, 남동쪽 45° 기준 좌우 35° 회전 | 시안 구도와 같음 |
 | Cutaway | 도면 JSON의 `cutawayWallIds`로 고정 | 회전 범위 안에서는 가리는 벽이 바뀌지 않아 프레임마다 판정할 필요가 없음 |
 | 천장 | 화면에 그리지 않고 그림자만 드리움 | 햇빛이 창문으로만 들어와야 시안의 창틀 그림자가 생김 |
-| 가구 | GLB 대신 기본 도형 부품(`scene/furniture/parts.ts`)을 조립. 가구 하나가 드로우콜 하나 | 아직 확보한 GLB가 없음. 2D 도면 기호도 같은 부품에서 만듦 |
+| 가구 | 기본 도형 부품(`scene/furniture/parts.ts`)을 조립하고, `model`이 있는 에셋은 GLB로 교체. 가구 하나가 드로우콜 하나 | 2D 도면 기호와 GLB 폴백을 같은 부품에서 만듦 |
+| GLB 색 | 파일에는 색 이름(`PartColor`)만 재질 이름으로 넣고 실제 색은 런타임에 칠함 | 출처가 달라도 색감이 통일되고 프리셋 강조색이 적용됨 |
 | 프리셋 URL (D5) | 쿼리 `?preset=` | 검색 유입 목표가 정해지지 않아 문서의 기본안을 따름 |
 | 모바일 제스처 | 가로 드래그는 회전, 세로 스와이프는 페이지 스크롤 | 확대는 스크롤과 충돌해 넣지 않음 |
 
-## 남은 P0
+## 가구 모델
 
-대표 가구 5~8종의 GLB 교체와 가구별 로딩·실패 폴백, 재시도는 아직 없습니다. 라이선스를 확인한 모델을 확보하면 지금의 도형 가구를 폴백으로 두고 교체합니다.
+대표 가구 8종(침대, 의자, 소파, 데스크, 책장, 모니터, 스툴, 커피머신)이 GLB입니다. 더 바꾸려면 `scripts/convert-models.mjs`의 `MODELS`에 추가합니다. 캣타워, 해먹, 캣스텝은 맞는 CC0 모델을 찾지 못해 도형으로 둡니다.
+
+원본은 [Kenney Furniture Kit](https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z)(CC0)의 GLTF 묶음입니다. `assets-raw/kenney-furniture-kit/`에 풀고 `node scripts/convert-models.mjs`를 실행합니다. 받은 zip의 SHA-256은 `bb69f485bf3fe9699d84543ebfaf0f118dffb216e58cc58821ec413ae5ae4e77`입니다.
 
 ## 문서와 다른 점
 
-- `@react-three/drei`는 쓰는 기능이 없어 설치하지 않았습니다. GLB를 도입할 때 `useGLTF`와 함께 추가합니다.
-- `FurnitureAsset`에는 `src`와 `license` 대신 `shape`가 있습니다. GLB를 도입할 때 02 문서의 필드를 추가합니다.
+- `@react-three/drei`는 설치하지 않았습니다. GLB는 fiber의 `useLoader`로 충분합니다.
+- GLB에 Meshopt와 WebP를 쓰지 않습니다. 텍스처가 없고 파일 하나가 25KB 이하라 디코더 비용이 더 큽니다.
+- `FurnitureAsset`은 `shape`가 필수이고 `src`와 `license`는 선택 항목인 `model`에 묶여 있습니다.
 - URL의 `time`은 시간대 전환(P2)과 함께 추가합니다. 지금은 프리셋의 `defaultTime`이 조명을 정합니다.
 - TypeScript는 typescript-eslint 지원 범위(`<6.1`) 때문에 6.0, ESLint는 9를 씁니다.
