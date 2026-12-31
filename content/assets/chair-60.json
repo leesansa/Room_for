@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "chair-60",
+  "name": "사무용 의자",
+  "shape": "chair",
+  "dimensions": {
+    "w": 0.6,
+    "d": 0.6,
+    "h": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "coffee-machine-35",
+  "name": "커피 머신",
+  "shape": "coffee-machine",
+  "dimensions": {
+    "w": 0.35,
+    "d": 0.3,
+    "h": 0.38
+  }
+}

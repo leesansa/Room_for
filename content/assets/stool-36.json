@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "stool-36",
+  "name": "바 스툴",
+  "shape": "stool",
+  "dimensions": {
+    "w": 0.36,
+    "d": 0.36,
+    "h": 0.68
+  }
+}

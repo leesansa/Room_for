@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "toilet-38",
+  "name": "변기",
+  "shape": "toilet",
+  "dimensions": {
+    "w": 0.38,
+    "d": 0.6,
+    "h": 0.75
+  }
+}

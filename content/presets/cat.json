@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "cat",
+  "title": "반려묘 집사",
+  "subtitle": "창가부터 벽까지 고양이가 오르내리는 방",
+  "icon": "cat",
+  "palette": {
+    "wallColor": "#e9ecdf",
+    "floorMaterial": "oak",
+    "accentColor": "#7f9a78"
+  },
+  "defaultTime": "morning"
+}

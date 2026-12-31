@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "home-cafe",
+  "title": "홈카페",
+  "subtitle": "창가 바 테이블에서 커피를 내리는 방",
+  "icon": "cup",
+  "palette": {
+    "wallColor": "#efdcc8",
+    "floorMaterial": "walnut",
+    "accentColor": "#a9573a"
+  },
+  "defaultTime": "sunset"
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "bed-110",
+  "name": "침대",
+  "shape": "bed",
+  "dimensions": {
+    "w": 1.1,
+    "d": 2,
+    "h": 0.85
+  }
+}

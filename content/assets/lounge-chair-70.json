@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "lounge-chair-70",
+  "name": "라운지 체어",
+  "shape": "lounge-chair",
+  "dimensions": {
+    "w": 0.7,
+    "d": 0.72,
+    "h": 0.8
+  }
+}
