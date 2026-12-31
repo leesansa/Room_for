@@ -40,9 +40,11 @@ export function splitWalls(draft: HomeDraft): DraftWall[] {
 
 /** 1단위가 scale 미터일 때의 면적을 a·scale² + b·scale + c로 나타낸다 */
 function getAreaTerms(draft: HomeDraft, basis: HomeDraft["areaBasis"]): { a: number; b: number; c: number } {
-  const outerLength = splitWalls(draft).filter(({ roomIds }) => roomIds.length === 1).reduce((sum, { from, to }) => sum + distance(from, to), 0);
+  const counted = draft.rooms.filter((room) => !room.isBalcony);
+  const isCounted = (roomId: string): boolean => counted.some(({ id }) => id === roomId);
+  const outerLength = splitWalls(draft).filter(({ roomIds }) => roomIds.filter(isCounted).length === 1).reduce((sum, { from, to }) => sum + distance(from, to), 0);
   return {
-    a: draft.rooms.reduce((sum, room) => sum + signedArea(room.corners), 0),
+    a: counted.reduce((sum, room) => sum + signedArea(room.corners), 0) - (draft.extensionArea ?? 0),
     b: (outerLength * HOME_WALL_THICKNESS / 2) * (basis === "outer" ? 1 : -1),
     c: HOME_WALL_THICKNESS ** 2,
   };

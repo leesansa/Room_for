@@ -2,11 +2,11 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { isValidHome, toCmDraft } from "@/domain/home/edit-home";
 import { type HomeDraft, HomeDraftSchema } from "@/domain/schema/home-draft";
 
-const subscribeNothing = (): (() => void) => () => undefined;
+export const subscribeNothing = (): (() => void) => () => undefined;
 const getKey = (homeId: string): string => `room-for:home:${homeId}`;
 
 /** 저장소를 막아 둔 브라우저에서는 읽기만 해도 오류가 난다 */
-function readStored(homeId: string): string | null {
+export function readStored(homeId: string): string | null {
   try {
     return localStorage.getItem(getKey(homeId));
   } catch {
@@ -15,13 +15,31 @@ function readStored(homeId: string): string | null {
 }
 
 /** 손상됐거나 예전 형식인 값은 버리고 원래 집을 연다 */
-function parseStored(text: string | null, homeId: string): HomeDraft | null {
+export function parseStored(text: string | null, homeId: string): HomeDraft | null {
   if (!text) return null;
   try {
     const { data } = HomeDraftSchema.safeParse(JSON.parse(text));
     return data?.id === homeId && isValidHome(data) ? data : null;
   } catch {
     return null;
+  }
+}
+
+/** 저장했으면 true */
+export function writeStored(homeId: string, draft: HomeDraft): boolean {
+  try {
+    localStorage.setItem(getKey(homeId), JSON.stringify(draft));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function clearStoredHome(homeId: string): void {
+  try {
+    localStorage.removeItem(getKey(homeId));
+  } catch {
+    // 저장소를 막아 둔 브라우저에는 지울 것도 없다
   }
 }
 
@@ -36,12 +54,8 @@ export function useHomeDraft(source: HomeDraft) {
 
   const save = (next: readonly HomeDraft[]): void => {
     setHistory(next);
-    try {
-      localStorage.setItem(getKey(source.id), JSON.stringify(next.at(-1)));
-      setIsSaved(true);
-    } catch {
-      setIsSaved(false);
-    }
+    const latest = next.at(-1);
+    if (latest) setIsSaved(writeStored(source.id, latest));
   };
   return {
     draft,
