@@ -10,6 +10,8 @@ export type RoomSizeCm = {
   windowWidth: number;
   /** 북쪽 벽에서 창문까지 */
   windowAt: number;
+  /** 창문이 오른쪽, 욕실이 왼쪽인 집. 나머지 치수는 뒤집기 전 도면을 기준으로 한다 */
+  isMirrored: boolean;
 };
 export type Range = readonly [min: number, max: number];
 
@@ -17,7 +19,7 @@ export const WIDTH_RANGE: Range = [400, 700];
 export const DEPTH_RANGE: Range = [300, 500];
 /** 이보다 좁으면 침대 같은 핵심 가구가 빠진다 */
 export const MIN_AREA_SQM = 14;
-export const DEFAULT_SIZE: RoomSizeCm = { width: 550, depth: 360, doorWall: "east", doorAt: 15, windowWidth: 220, windowAt: 70 };
+export const DEFAULT_SIZE: RoomSizeCm = { width: 550, depth: 360, doorWall: "east", doorAt: 15, windowWidth: 220, windowAt: 70, isMirrored: false };
 
 const DOOR_WIDTH = 90;
 const BATH_DEPTH = 125;
@@ -72,6 +74,7 @@ export function parseSizeQuery(query: URLSearchParams): { size: RoomSizeCm; isRe
       doorAt: orDefault(read("doorAt", DEFAULT_SIZE.doorAt), DEFAULT_SIZE.doorAt),
       windowWidth: orDefault(read("win", DEFAULT_SIZE.windowWidth), DEFAULT_SIZE.windowWidth),
       windowAt: orDefault(read("winAt", DEFAULT_SIZE.windowAt), DEFAULT_SIZE.windowAt),
+      isMirrored: query.get("flip") === "1",
     }),
   };
 }
@@ -81,5 +84,7 @@ export function writeSizeQuery(href: string, size: RoomSizeCm): string {
   const url = new URL(href);
   const values = { w: size.width, d: size.depth, door: size.doorWall, doorAt: size.doorAt, win: size.windowWidth, winAt: size.windowAt };
   for (const [name, value] of Object.entries(values)) url.searchParams.set(name, String(value));
+  if (size.isMirrored) url.searchParams.set("flip", "1");
+  else url.searchParams.delete("flip");
   return url.toString();
 }

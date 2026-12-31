@@ -13,20 +13,22 @@ describe("parseSizeQuery", () => {
 
   it("벽을 벗어난 문과 창문은 벽 안으로 옮긴다", () =>
     expect(parse("w=450&d=320&door=east&doorAt=900&win=9000&winAt=900").size)
-      .toEqual({ width: 450, depth: 320, doorWall: "east", doorAt: 90, windowWidth: 240, windowAt: 50 }));
+      .toEqual({ width: 450, depth: 320, doorWall: "east", doorAt: 90, windowWidth: 240, windowAt: 50, isMirrored: false }));
 
   it("주소에 쓴 치수를 그대로 다시 읽고 다른 쿼리를 남긴다", () => {
-    const size: RoomSizeCm = { width: 620, depth: 410, doorWall: "south", doorAt: 480, windowWidth: 150, windowAt: 120 };
-    const url = new URL(writeSizeQuery("https://example.com/custom/cat?utm_source=x&w=1", size));
-    expect(url.searchParams.get("utm_source")).toBe("x");
-    expect(parseSizeQuery(url.searchParams)).toEqual({ size, isRejected: false });
+    for (const isMirrored of [true, false]) {
+      const size: RoomSizeCm = { width: 620, depth: 410, doorWall: "south", doorAt: 480, windowWidth: 150, windowAt: 120, isMirrored };
+      const url = new URL(writeSizeQuery("https://example.com/custom/cat?utm_source=x&w=1&flip=1", size));
+      expect(url.searchParams.get("utm_source")).toBe("x");
+      expect(parseSizeQuery(url.searchParams)).toEqual({ size, isRejected: false });
+    }
   });
 });
 
 it.each(["east", "south"] as const)("%s 현관은 양 끝에 두어도 올바른 도면이다", (doorWall) => {
   for (const outline of [{ width: 400, depth: 350 }, { width: 467, depth: 300 }, { width: 700, depth: 500 }]) {
     for (const [doorAt, windowAt, windowWidth] of [[0, 0, 0], [999, 999, 999]] as const) {
-      const size = fitOpenings({ ...outline, doorWall, doorAt, windowAt, windowWidth });
+      const size = fitOpenings({ ...outline, doorWall, doorAt, windowAt, windowWidth, isMirrored: false });
       expect(validateFloorplan(buildStudioFloorplan(toStudioSize(size)))).toEqual([]);
     }
   }

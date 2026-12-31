@@ -1,6 +1,7 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { type RefObject, useCallback, useEffect, useMemo, useRef } from "react";
 import { NeutralToneMapping } from "three";
+import { getViewSide } from "@/domain/floorplan/view-side";
 import { getFloorplanBounds } from "@/domain/floorplan/wall-shape";
 import { type Clearance, formatClearance } from "@/domain/placement/clearance";
 import type { ResolvedItem } from "@/domain/placement/resolve-items";
@@ -37,6 +38,7 @@ const toAnchor = (item: ResolvedItem): Anchor["at"] => [item.at[0], item.elevati
 
 export function ViewerCanvas({ floorplan, variant, items, clearances, selectedItemId, onSelectItem, isMotionReduced, onStatusChange, stageRef }: ViewerCanvasProps) {
   const { preset, layout } = variant;
+  const viewSide = getViewSide(floorplan);
   const center = useMemo(() => {
     const { min, max } = getFloorplanBounds(floorplan);
     return [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2] as const;
@@ -99,7 +101,7 @@ export function ViewerCanvas({ floorplan, variant, items, clearances, selectedIt
         onPointerMissed={() => onSelectItem(null)}
       >
         <DollhouseCamera floorplan={floorplan} isMotionReduced={isMotionReduced} handleRef={stageRef} />
-        <RoomLighting time={preset.defaultTime} center={center} />
+        <RoomLighting time={preset.defaultTime} center={center} viewSide={viewSide} />
         <RoomShell floorplan={floorplan} palette={preset.palette} onWallTap={() => onSelectItem(null)} />
         <FurnitureLayer
           items={items}
@@ -132,7 +134,7 @@ export function ViewerCanvas({ floorplan, variant, items, clearances, selectedIt
           <span
             key={itemId}
             ref={(element) => { if (element) boxes.current.set(itemId, element); else boxes.current.delete(itemId); }}
-            className={`absolute top-[4%] rounded-lg border-2 border-accent bg-surface px-3 py-1.5 text-sm font-bold lg:top-[6%] lg:px-5 lg:py-2.5 lg:text-xl ${i === 0 ? "left-[5%] lg:left-[10%]" : "right-[5%] lg:right-[14%]"}`}
+            className={`absolute top-[4%] rounded-lg border-2 border-accent bg-surface px-3 py-1.5 text-sm font-bold lg:top-[6%] lg:px-5 lg:py-2.5 lg:text-xl ${(i === 0) === (viewSide === 1) ? "left-[5%] lg:left-[10%]" : "right-[5%] lg:right-[14%]"}`}
           >
             {text}
           </span>

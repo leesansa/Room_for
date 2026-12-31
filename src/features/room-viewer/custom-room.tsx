@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { mirrorRoom } from "@/domain/custom-room/mirror";
 import { parseSizeQuery, type RoomSizeCm, toStudioSize, writeSizeQuery } from "@/domain/custom-room/size-query";
 import { buildStudioFloorplan } from "@/domain/custom-room/studio";
 import type { Floorplan } from "@/domain/schema/floorplan";
@@ -35,7 +36,7 @@ export function CustomRoom({ presets, assets, initialPresetId }: CustomRoomProps
     let cancel = (): void => undefined;
     const timer = setTimeout(() => {
       window.history.replaceState(null, "", writeSizeQuery(window.location.href, size));
-      const job = arrangeAll(floorplan, presets, assets);
+      const job = arrangeAll(floorplan, size.isMirrored, presets, assets);
       cancel = job.cancel;
       job.result.then((next) => {
         setPlan(next);
@@ -77,7 +78,7 @@ export function CustomRoom({ presets, assets, initialPresetId }: CustomRoomProps
 }
 
 /** 휴대폰에서 몇 초 걸릴 수 있어 화면을 멈추지 않게 프리셋마다 워커에서 계산한다 */
-function arrangeAll(floorplan: Floorplan, presets: readonly Preset[], assets: RoomBundle["assets"]): { result: Promise<Plan>; cancel: () => void } {
+function arrangeAll(floorplan: Floorplan, isMirrored: boolean, presets: readonly Preset[], assets: RoomBundle["assets"]): { result: Promise<Plan>; cancel: () => void } {
   const workers: Worker[] = [];
   const arrange = (presetId: string): Promise<ArrangeResponse> => new Promise((resolve, reject) => {
     const worker = new Worker(new URL("./arrange.worker.ts", import.meta.url), { type: "module" });
@@ -91,10 +92,12 @@ function arrangeAll(floorplan: Floorplan, presets: readonly Preset[], assets: Ro
   });
   const run = async (): Promise<Plan> => {
     const arranged = await Promise.all(presets.map(async (preset) => ({ preset, ...await arrange(preset.id) })));
-    const [first, ...rest] = arranged.map(({ preset, layout }): RoomVariant => ({ preset, layout }));
+    const plain = { floorplan, layouts: arranged.map(({ layout }) => layout) };
+    const room = isMirrored ? mirrorRoom(plain.floorplan, plain.layouts) : plain;
+    const [first, ...rest] = arranged.map(({ preset, layout }, i): RoomVariant => ({ preset, layout: room.layouts[i] ?? layout }));
     if (!first) throw new Error("프리셋이 없습니다");
     return {
-      floorplan,
+      floorplan: room.floorplan,
       variants: [first, ...rest],
       missingNames: Object.fromEntries(arranged.map(({ preset, missingAssetIds }) =>
         [preset.id, [...new Set(missingAssetIds.map((id) => assets[id]?.name ?? id))]])),
