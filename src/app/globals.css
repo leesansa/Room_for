@@ -9,6 +9,7 @@
   --color-canvas: #f0f5fd;
   --color-canvas-line: #dfe8f6;
   --color-line: #b5bac7;
+  --color-highlight: #d9480f;
 }
 
 @layer base {

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { type ReactNode, useMemo } from "react";
 import { buildWallShape, getFloorplanBounds, wallPoint, type WallShape } from "@/domain/floorplan/wall-shape";
 import { type Clearance, formatClearance } from "@/domain/placement/clearance";
 import { isWalkable } from "@/domain/placement/footprint";
@@ -34,9 +34,11 @@ type FloorplanSvgProps = {
   roomLabels?: readonly { id: string; name: string; labelAt: Vec2 }[];
   label: string;
   className?: string;
+  /** 도면 위에 겹쳐 그리는 조작 요소. 1단위가 1 cm다 */
+  children?: ReactNode;
 };
 
-export function FloorplanSvg({ floorplan, items, clearances, selectedItemId, roomLabels = [], label, className }: FloorplanSvgProps) {
+export function FloorplanSvg({ floorplan, items, clearances, selectedItemId, roomLabels = [], label, className, children }: FloorplanSvgProps) {
   const walls = useMemo(() => floorplan.walls.map((wall) => buildWallShape(floorplan, wall)), [floorplan]);
   // 아래에 있는 것부터 그려야 러그가 의자를 가리지 않는다
   const stacked = useMemo(() => {
@@ -59,7 +61,8 @@ export function FloorplanSvg({ floorplan, items, clearances, selectedItemId, roo
   return (
     <svg
       viewBox={`${x0 - padding.left - leftGap} ${z0 - padding.top} ${width + padding.left + padding.right + leftGap} ${depth + padding.top + padding.bottom + bottomGap}`}
-      role="img"
+      // img 안의 단추는 스크린리더가 읽지 않는다
+      role={children ? "group" : "img"}
       aria-label={label}
       className={className}
       fill="none"
@@ -85,6 +88,7 @@ export function FloorplanSvg({ floorplan, items, clearances, selectedItemId, roo
         <DimensionText x={x0 + width / 2} y={bottom} scale={textScale} text={formatMeters(max[0] - min[0])} />
         <DimensionText x={left - 10} y={z0 + depth / 2} scale={textScale} text={formatMeters(max[1] - min[1])} />
       </g>
+      {children}
     </svg>
   );
 }
