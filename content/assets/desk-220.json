@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "desk-220",
+  "name": "데스크",
+  "shape": "desk",
+  "dimensions": {
+    "w": 2.2,
+    "d": 0.65,
+    "h": 0.73
+  },
+  "model": {
+    "src": "/models/desk-220.e5edf034.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "floorplanId": "studio-6py",
+  "presetId": "wfh",
+  "items": [
+    {
+      "id": "desk",
+      "assetId": "desk-220",
+      "mount": {
+        "type": "floor",
+        "at": [0.56, 1.78]
+      },
+      "rotationDeg": 90
+    },
+    {
+      "id": "monitor",
+      "assetId": "monitor-80",
+      "mount": {
+        "type": "surface",
+        "itemId": "desk",
+        "at": [0, 0.02]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "desk-lamp",
+      "assetId": "table-lamp-22",
+      "mount": {
+        "type": "surface",
+        "itemId": "desk",
+        "at": [0.72, -0.12]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "desk-books",
+      "assetId": "books-30",
+      "mount": {
+        "type": "surface",
+        "itemId": "desk",
+        "at": [-0.8, -0.15]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "chair",
+      "assetId": "chair-60",
+      "mount": {
+        "type": "floor",
+        "at": [1.3, 1.78]
+      },
+      "rotationDeg": -90
+    },
+    {
+      "id": "bed",
+      "assetId": "bed-110",
+      "mount": {
+        "type": "floor",
+        "at": [4.41, 2.96]
+      },
+      "rotationDeg": -90
+    },
+    {
+      "id": "bookcase",
+      "assetId": "bookcase-110",
+      "mount": {
+        "type": "floor",
+        "at": [3.24, 2.96]
+      },
+      "rotationDeg": -90
+    },
+    {
+      "id": "bookcase-lamp",
+      "assetId": "table-lamp-22",
+      "mount": {
+        "type": "surface",
+        "itemId": "bookcase",
+        "at": [0.35, 0]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "bookcase-plant",
+      "assetId": "plant-25",
+      "mount": {
+        "type": "surface",
+        "itemId": "bookcase",
+        "at": [-0.35, 0]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "shelf",
+      "assetId": "wall-shelf-90",
+      "mount": {
+        "type": "wall",
+        "wallId": "north-main",
+        "offset": 1,
+        "height": 1.35,
+        "side": "right"
+      }
+    },
+    {
+      "id": "rug",
+      "assetId": "rug-160",
+      "mount": {
+        "type": "floor",
+        "at": [2.15, 2.55]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "plant",
+      "assetId": "plant-45",
+      "mount": {
+        "type": "floor",
+        "at": [0.46, 3.2]
+      },
+      "rotationDeg": 0
+    }
+  ],
+  "labels": [
+    {
+      "itemId": "desk",
+      "text": "창가 데스크"
+    },
+    {
+      "itemId": "shelf",
+      "text": "수납 선반"
+    }
+  ],
+  "placements": [
+    {
+      "itemId": "desk",
+      "name": "데스크",
+      "location": "창가"
+    },
+    {
+      "itemId": "chair",
+      "name": "의자",
+      "location": "데스크 앞"
+    },
+    {
+      "itemId": "bookcase",
+      "name": "책장",
+      "location": "침대 발치"
+    }
+  ],
+  "clearances": [
+    {
+      "label": "데스크 앞 공간",
+      "betweenItemIds": ["desk", "bookcase"]
+    },
+    {
+      "label": "현관 통로",
+      "betweenItemIds": ["shoe-cabinet", "bed"]
+    }
+  ]
+}

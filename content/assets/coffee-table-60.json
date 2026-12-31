@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "coffee-table-60",
+  "name": "원형 테이블",
+  "shape": "coffee-table",
+  "dimensions": {
+    "w": 0.6,
+    "d": 0.6,
+    "h": 0.38
+  }
+}

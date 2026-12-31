@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "cat-40",
+  "name": "고양이",
+  "shape": "cat",
+  "dimensions": {
+    "w": 0.2,
+    "d": 0.4,
+    "h": 0.3
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "wfh",
+  "title": "재택근무",
+  "subtitle": "햇빛이 드는 창가에 넓은 데스크를 둔 방",
+  "icon": "laptop",
+  "palette": {
+    "wallColor": "#f3e9db",
+    "floorMaterial": "oak",
+    "accentColor": "#22345c"
+  },
+  "defaultTime": "morning"
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "table-lamp-22",
+  "name": "스탠드",
+  "shape": "table-lamp",
+  "dimensions": {
+    "w": 0.22,
+    "d": 0.22,
+    "h": 0.38
+  }
+}
