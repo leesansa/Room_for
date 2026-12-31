@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "trash-can-28",
+  "name": "휴지통",
+  "shape": "trash-can",
+  "dimensions": {
+    "w": 0.28,
+    "d": 0.3,
+    "h": 0.55
+  },
+  "model": {
+    "src": "/models/trash-can-28.c178b206.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

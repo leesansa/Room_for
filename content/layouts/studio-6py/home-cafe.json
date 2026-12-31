@@ -84,9 +84,9 @@
       "assetId": "lounge-chair-70",
       "mount": {
         "type": "floor",
-        "at": [4.92, 3]
+        "at": [4.9, 3.14]
       },
-      "rotationDeg": 200
+      "rotationDeg": 180
     },
     {
       "id": "table",
@@ -141,6 +141,45 @@
       "mount": {
         "type": "floor",
         "at": [3.76, 3.28]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "radio",
+      "assetId": "radio-28",
+      "mount": {
+        "type": "surface",
+        "itemId": "bookcase",
+        "at": [0.075, 0]
+      },
+      "rotationDeg": 180
+    },
+    {
+      "id": "blender",
+      "assetId": "blender-18",
+      "mount": {
+        "type": "surface",
+        "itemId": "kitchen-counter",
+        "at": [-0.01, -0.1]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "toaster",
+      "assetId": "toaster-25",
+      "mount": {
+        "type": "surface",
+        "itemId": "sideboard",
+        "at": [0.11, 0]
+      },
+      "rotationDeg": 0
+    },
+    {
+      "id": "coat-rack",
+      "assetId": "coat-rack-45",
+      "mount": {
+        "type": "floor",
+        "at": [5.17, 2.53]
       },
       "rotationDeg": 0
     }

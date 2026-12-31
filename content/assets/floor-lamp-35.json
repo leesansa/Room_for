@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "floor-lamp-35",
+  "name": "장스탠드",
+  "shape": "floor-lamp",
+  "dimensions": {
+    "w": 0.35,
+    "d": 0.35,
+    "h": 1.55
+  },
+  "model": {
+    "src": "/models/floor-lamp-35.e6deffb5.glb",
+    "license": {
+      "type": "CC0-1.0",
+      "title": "Furniture Kit",
+      "author": "Kenney",
+      "sourceUrl": "https://poly.pizza/bundle/Furniture-Kit-NoG1sEUD1z"
+    }
+  }
+}

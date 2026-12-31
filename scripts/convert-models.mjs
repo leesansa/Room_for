@@ -34,6 +34,15 @@ const MODELS = [
   ] },
   { assetId: "stool-36", pieces: [{ file: "Bar Stool.glb", colors: { wood: "wood", carpet: "accent" } }] },
   { assetId: "coffee-machine-35", pieces: [{ file: "Kitchen Coffee Machine.glb", colors: { metalMedium: "dark", metal: "steel", carpetWhite: "white" } }] },
+  { assetId: "pouf-50", pieces: [{ file: "Lounge Sofa Ottoman.glb", colors: { wood: "wood", carpet: "accent" } }] },
+  { assetId: "floor-lamp-35", pieces: [{ file: "Lamp Round Floor.glb", colors: { metal: "steel", lamp: "glow" } }] },
+  { assetId: "speaker-18", pieces: [{ file: "Speaker Small.glb", colors: { wood: "wood", metalMedium: "dark" } }] },
+  { assetId: "trash-can-28", pieces: [{ file: "Trashcan.glb", colors: { metal: "steel", metalDark: "dark" } }] },
+  { assetId: "cardboard-box-55", pieces: [{ file: "Cardboard Box Open.glb", colors: { wood: "rattan", woodDark: "woodDark" } }] },
+  { assetId: "coat-rack-45", pieces: [{ file: "Coat Rack Standing.glb", colors: { wood: "wood" } }] },
+  { assetId: "radio-28", pieces: [{ file: "Radio.glb", colors: { metalMedium: "dark", wood: "wood", metal: "steel" } }] },
+  { assetId: "blender-18", pieces: [{ file: "Kitchen Blender.glb", colors: { metalMedium: "dark", metal: "steel", glass: "screen" } }] },
+  { assetId: "toaster-25", pieces: [{ file: "Toaster.glb", colors: { metalMedium: "dark", metal: "steel" } }] },
 ];
 
 /** 이 묶음은 같은 메시를 두 번씩 담고 있어 겹친 면이 생긴다 */
